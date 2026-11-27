@@ -49,6 +49,7 @@
 | GW-2026-018-WEB | SEO/GEO 流量基建 | WEB | ACTIVE | `sitemap.xml` + `robots.txt` + `llms.txt` + 两页 JSON-LD | 2026-11-28 | AI-Agent | 结构化数据/站点地图/AI引擎说明 |
 | GW-2026-019-CFG | 可嵌入增长组件 | CFG | ACTIVE | `embed.html` + `embed.js` | 2026-11-28 | AI | 一行代码分发，ref 归因，async 降级已测 |
 | GW-2026-020-CFG | 限流错误提示优化 | CFG | ACTIVE | `js/app.js` | 2026-11-28 | AI | Search API 限流时给出明确重试提示 |
+| GW-2026-021-CFG | GitHub Pages 正式上线 | CFG | PUBLISHED | `https://fnhiq23.github.io/gitwrapped/` | 2026-11-28 | 创始人+AI | 仓库 Fnhiq23/gitwrapped，全部链接换永久域名，去掉 sharecode |
 
 ---
 
@@ -64,5 +65,5 @@
 
 ## 当前流水号
 
-**下一个可用编号：`GW-2026-020`**
-（注：015=B路分发资产 · 016=C路免登录清单 · 017=UTM追踪 · 018=SEO基建 · 019=嵌入组件）
+**下一个可用编号：`GW-2026-022`**
+（注：015=分发资产 · 016=免登录清单 · 017=UTM追踪 · 018=SEO基建 · 019=嵌入组件 · 020=限流提示 · 021=GitHub Pages上线）
