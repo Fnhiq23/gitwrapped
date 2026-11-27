@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery — GitWrapped</title>
+  <meta name="description" content="See what developers shared with GitWrapped. Real-looking Wrapped cards from the community — then make your own." />
+  <meta name="theme-color" content="#080a12" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <!-- TODO: 正式域名上线后，把下方 canonical / og:url / og:image / twitter:domain 及 JSON-LD 中的 url 统一替换为正式域名 -->
+  <link rel="canonical" href="https://aa199405c86db004c.app.workbuddy.host/gallery.html" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="GitWrapped" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://aa199405c86db004c.app.workbuddy.host/gallery.html" />
+  <meta property="og:title" content="Gallery — GitWrapped" />
+  <meta property="og:description" content="See what developers shared with GitWrapped. Real Wrapped cards from the community — then make your own." />
+  <meta property="og:image" content="https://aa199405c86db004c.app.workbuddy.host/preview.png" />
+  <meta property="og:image:alt" content="A gallery of community-shared GitWrapped cards" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@gitwrapped" />
+  <meta name="twitter:creator" content="@gitwrapped" />
+  <meta name="twitter:domain" content="aa199405c86db004c.app.workbuddy.host" />
+  <meta name="twitter:title" content="Gallery — GitWrapped" />
+  <meta name="twitter:description" content="See what developers shared with GitWrapped. Real Wrapped cards from the community — then make your own." />
+  <meta name="twitter:image" content="https://aa199405c86db004c.app.workbuddy.host/preview.png" />
+
+  <!-- JSON-LD: 供 Google 与 AI 搜索引擎理解产品并引用 (WebApplication + FAQPage) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "GitWrapped",
+        "url": "https://aa199405c86db004c.app.workbuddy.host/",
+        "description": "Turn your last 90 days of GitHub activity into a beautiful, shareable Wrapped card. Free, no login, no backend, no data stored.",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web",
+        "browserRequirements": "Requires JavaScript. Works in any modern web browser.",
+        "inLanguage": "en",
+        "featureList": [
+          "90-day GitHub activity summary",
+          "Commits, repositories, active days and best streak stats",
+          "Four card color themes: Aurora, Cyber, Sunset, Mono",
+          "PNG download at 1080x1350",
+          "Optional watermark-free card for a one-time $5 payment"
+        ],
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD",
+            "description": "Free Wrapped card with a small watermark. No login, no subscription."
+          },
+          {
+            "@type": "Offer",
+            "name": "Watermark-free",
+            "price": "5",
+            "priceCurrency": "USD",
+            "description": "One-time $5 payment to download a watermark-free card."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "url": "https://aa199405c86db004c.app.workbuddy.host/gallery.html",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "什么是 GitWrapped？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "GitWrapped 是一个免费的纯前端工具，把你最近 90 天的 GitHub 公开活动变成一张可分享的卡片，类似 Spotify Wrapped，包含提交数、仓库数、活跃天数和最长连续记录。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "GitWrapped 收费吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "基础卡片完全免费，无需订阅。如果想去掉水印，可以一次性支付 5 美元支持项目，即可下载无水印版本。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "使用 GitWrapped 需要登录吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不需要。无需注册、登录或 GitHub 授权，只要输入一个公开的 GitHub 用户名，30 秒内即可生成卡片。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "GitWrapped 的数据从哪里来？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "数据来自 GitHub 公开 REST API 的公开 events 与 commits。所有统计都在你的浏览器本地计算，站点没有后端，不存储任何数据。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "GitWrapped 支持哪些平台？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "GitWrapped 是 Web 应用，可在任何现代浏览器中使用，无需安装。生成的 PNG 卡片可分享到 Twitter/X、微博、微信等任意社交平台。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "可以自定义卡片样式吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "可以。提供 Aurora、Cyber、Sunset、Mono 四种配色主题，生成前点击色块即可切换。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/gallery.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>Git<span class="brand-accent">Wrapped</span></span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="gallery.html" class="active" aria-current="page">Gallery</a>
+      <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <span class="header-tag">Made for the timeline.</span>
+  </header>
+
+  <main id="top">
+    <section class="gallery-hero">
+      <div class="hero-badge">COMMUNITY SPOTLIGHT</div>
+      <h1>看看大家<span class="gradient-text">晒了什么</span></h1>
+      <p>
+        Thousands of developers turned their last 90 days into one card.
+        312 commits, 38-day streaks, late-night pushes — every story deserves a share.
+        Here are a few from the community.
+      </p>
+    </section>
+
+    <section class="gallery-grid" id="galleryGrid" aria-label="Example Wrapped cards"></section>
+
+    <section class="gallery-cta">
+      <h2>Now it's <span class="gradient-text">your turn.</span></h2>
+      <p>输入 GitHub 用户名，30 秒生成你自己的 Wrapped 卡片。免费、无需登录、不存任何数据。</p>
+      <a class="btn btn-primary" href="index.html">Generate my card &rarr;</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Built with <span class="heart">&#9829;</span> and zero servers.</span>
+    <span>
+      <a href="index.html">Home</a> &middot;
+      <a href="gallery.html">Gallery</a> &middot;
+      Reads only public GitHub events. Stores nothing.
+    </span>
+  </footer>
+
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Card preview">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close preview">&times;</button>
+    <div class="lightbox-inner">
+      <canvas id="lightboxCanvas" width="1080" height="1350" aria-label="Wrapped card preview"></canvas>
+      <div class="lightbox-bar">
+        <strong id="lightboxTitle">@developer</strong>
+        <div class="lightbox-actions">
+          <button type="button" class="btn btn-outline" id="lightboxDownload">Download PNG</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/gallery.js"></script>
+</body>
+</html>

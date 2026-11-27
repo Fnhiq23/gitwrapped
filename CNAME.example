@@ -1,0 +1,8 @@
+# 这是 GitHub Pages / Cloudflare / Vercel 自定义域名的模板文件。
+# 使用方法：
+#   1. 把下面的 gitwrapped.dev 改成你自己的域名（只写域名，不带 https://，不带尾斜杠）
+#   2. 删除以上所有 # 注释行 —— CNAME 文件必须只有一行纯域名，否则 GitHub Pages 无法识别
+#   3. 把本文件重命名为 CNAME（去掉 .example 后缀）
+#   4. 提交推送后，在域名 DNS 处按 DEPLOY.md 第 4 节添加解析记录
+# GitHub Pages 需要在仓库 Settings -> Pages 的 Custom domain 中填入同一域名。
+gitwrapped.dev

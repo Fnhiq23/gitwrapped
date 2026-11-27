@@ -1,0 +1,53 @@
+# GitWrapped
+
+> 把你最近 90 天的 GitHub 活动变成一张漂亮、可分享的卡片。免费、无需登录、无后端、不存储任何数据。
+
+GitWrapped 是一个 100% 在浏览器本地运行的 Web 应用，类似 Spotify Wrapped：输入公开的 GitHub 用户名，30 秒内生成一张 1080x1350 的 PNG 卡片，包含提交数、仓库数、活跃天数和最长连续记录。站点没有后端，只读取 GitHub 公开 REST API，不保存任何用户数据。
+
+## 核心功能
+
+- 统计窗口：最近 90 天的公开 GitHub events 与 commits
+- 关键指标：提交数、仓库数、活跃天数、最佳连续记录
+- 四种配色主题：Aurora、Cyber、Sunset、Mono
+- 下载 1080x1350 PNG 卡片，可分享到任意社交平台
+- 纯前端实现：无需注册、登录或 GitHub 授权
+- 可选：一次性支付 5 美元下载无水印卡片
+
+## 定价
+
+- 免费版：0 USD。生成并下载带水印的卡片，无订阅、无注册。
+- 无水印版：5 USD 一次性支付（PayPal），永久解锁无水印卡片。
+
+## 如何使用
+
+1. 打开 https://aa199405c86db004c.app.workbuddy.host/
+2. 输入 GitHub 用户名（或点击 Try @gaearon 体验示例）
+3. 选择喜欢的配色主题
+4. 点击 Generate my card
+5. 下载 PNG 并分享
+
+## 链接
+
+- [首页 / 生成卡片](https://aa199405c86db004c.app.workbuddy.host/): 输入用户名，生成并下载 Wrapped 卡片
+- [画廊 Gallery](https://aa199405c86db004c.app.workbuddy.host/gallery.html): 社区分享的示例卡片
+- [Sitemap](https://aa199405c86db004c.app.workbuddy.host/sitemap.xml): 站点页面清单
+
+## 关键 FAQ
+
+### 什么是 GitWrapped？
+GitWrapped 是一个免费的纯前端工具，把你最近 90 天的 GitHub 公开活动变成一张可分享的卡片，类似 Spotify Wrapped，包含提交数、仓库数、活跃天数和最长连续记录。
+
+### GitWrapped 收费吗？
+基础卡片完全免费，无需订阅。如果想去掉水印，可以一次性支付 5 美元支持项目，即可下载无水印版本。
+
+### 使用 GitWrapped 需要登录吗？
+不需要。无需注册、登录或 GitHub 授权，只要输入一个公开的 GitHub 用户名，30 秒内即可生成卡片。
+
+### GitWrapped 的数据从哪里来？
+数据来自 GitHub 公开 REST API 的公开 events 与 commits。所有统计都在你的浏览器本地计算，站点没有后端，不存储任何数据。
+
+### GitWrapped 支持哪些平台？
+GitWrapped 是 Web 应用，可在任何现代浏览器中使用，无需安装。生成的 PNG 卡片可分享到 Twitter/X、微博、微信等任意社交平台。
+
+### 可以自定义卡片样式吗？
+可以。提供 Aurora、Cyber、Sunset、Mono 四种配色主题，生成前点击色块即可切换。
