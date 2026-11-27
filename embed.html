@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Generate your GitWrapped card</title>
+  <style>
+    body{margin:0;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background:transparent}
+    a{display:inline-flex;align-items:center;gap:8px;padding:14px 20px;border-radius:10px;
+      background:linear-gradient(100deg,#7c5cff,#00e0b8);color:#fff;text-decoration:none;
+      font-weight:700;box-shadow:0 6px 20px rgba(124,92,255,.3)}
+    a:hover{filter:brightness(1.08)}
+    span{color:#8b8b8b;font-size:12px;margin-left:8px}
+  </style>
+</head>
+<body>
+  <a id="btn" href="https://aa199405c86db004c.app.workbuddy.host/?sharecode=CPC7U5NIYZ">
+    Generate my GitHub Wrapped card
+  </a>
+  <span>No login · no backend</span>
+  <script>
+    // Pass the partner's ref through to the landing page for attribution.
+    (function () {
+      var ref = new URLSearchParams(location.search).get('ref');
+      if (ref) {
+        var btn = document.getElementById('btn');
+        btn.href += '&ref=' + encodeURIComponent(ref);
+      }
+    })();
+  </script>
+</body>
+</html>
