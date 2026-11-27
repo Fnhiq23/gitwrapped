@@ -20,7 +20,7 @@ GitWrapped 是一个 100% 在浏览器本地运行的 Web 应用，类似 Spotif
 
 ## 如何使用
 
-1. 打开 https://aa199405c86db004c.app.workbuddy.host/
+1. 打开 https://fnhiq23.github.io/gitwrapped/
 2. 输入 GitHub 用户名（或点击 Try @gaearon 体验示例）
 3. 选择喜欢的配色主题
 4. 点击 Generate my card
@@ -28,9 +28,9 @@ GitWrapped 是一个 100% 在浏览器本地运行的 Web 应用，类似 Spotif
 
 ## 链接
 
-- [首页 / 生成卡片](https://aa199405c86db004c.app.workbuddy.host/): 输入用户名，生成并下载 Wrapped 卡片
-- [画廊 Gallery](https://aa199405c86db004c.app.workbuddy.host/gallery.html): 社区分享的示例卡片
-- [Sitemap](https://aa199405c86db004c.app.workbuddy.host/sitemap.xml): 站点页面清单
+- [首页 / 生成卡片](https://fnhiq23.github.io/gitwrapped/): 输入用户名，生成并下载 Wrapped 卡片
+- [画廊 Gallery](https://fnhiq23.github.io/gitwrapped/gallery.html): 社区分享的示例卡片
+- [Sitemap](https://fnhiq23.github.io/gitwrapped/sitemap.xml): 站点页面清单
 
 ## 关键 FAQ
 

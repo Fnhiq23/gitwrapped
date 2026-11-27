@@ -4,4 +4,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://aa199405c86db004c.app.workbuddy.host/sitemap.xml
+Sitemap: https://fnhiq23.github.io/gitwrapped/sitemap.xml

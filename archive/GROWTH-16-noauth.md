@@ -4,8 +4,8 @@
 >
 > 背景约束：创始人没本钱、只有技术；当前 AI 只能操作 GitHub MCP（只读）和这个静态站，**无法登录 Reddit / Product Hunt / X 发帖，无法发邮件**。因此本清单刻意排除一切"必须先登录社交平台才能发帖"的动作，只保留三类：① 邮箱注册即可提交的目录站（创始人用 `80306495@qq.com` 收验证邮件即可）；② GitHub 生态内改 README / Profile（AI 通过 GitHub MCP 可读，创始人手动 push）；③ 一次写好、长期被动收流量的 SEO 与可嵌入组件。
 >
-> 产品落地页（全文简称 **SITE**）：`https://aa199405c86db004c.app.workbuddy.host/?sharecode=CPC7U5NIYZ`
-> 域名：`aa199405c86db004c.app.workbuddy.host` ｜ GitHub：`https://github.com/Fnhiq23`（PayPal 同名 `fnhiq23`）
+> 产品落地页（全文简称 **SITE**）：`https://fnhiq23.github.io/gitwrapped/`
+> 域名：`fnhiq23.github.io/gitwrapped` ｜ GitHub：`https://github.com/Fnhiq23`（PayPal 同名 `fnhiq23`）
 
 ---
 
@@ -107,7 +107,7 @@ I built **GitWrapped**: type a GitHub username, and your browser draws a
 No login, no token, no backend, nothing stored. Runs entirely client-side,
 so it costs me $0 no matter how many people use it.
 
-👉 **[Generate your GitWrapped card](https://aa199405c86db004c.app.workbuddy.host/?sharecode=CPC7U5NIYZ)**
+👉 **[Generate your GitWrapped card](https://fnhiq23.github.io/gitwrapped/)**
 
 *(Free cards carry a small watermark with my URL — that's how this spreads.)*
 ```
@@ -125,7 +125,7 @@ so it costs me $0 no matter how many people use it.
 commit 数、最活跃仓库、活跃天数、最长连续天数。无需登录、无 Token、无后端、
 不存任何数据，纯前端运行，一百万个人用也不会多花我一分钱。
 
-👉 **[生成我的 GitHub Wrapped 卡片](https://aa199405c86db004c.app.workbuddy.host/?sharecode=CPC7U5NIYZ)**
+👉 **[生成我的 GitHub Wrapped 卡片](https://fnhiq23.github.io/gitwrapped/)**
 ```
 
 **引流要点：**
@@ -141,11 +141,11 @@ commit 数、最活跃仓库、活跃天数、最长连续天数。无需登录�
 ```markdown
 ### 📊 My GitHub Wrapped — last 90 days
 
-[![My GitWrapped card](https://aa199405c86db004c.app.workbuddy.host/preview.png)](https://aa199405c86db004c.app.workbuddy.host/?sharecode=CPC7U5NIYZ)
+[![My GitWrapped card](https://fnhiq23.github.io/gitwrapped/preview.png)](https://fnhiq23.github.io/gitwrapped/)
 
 Curious about your own 90 days? Generate your card in 5 seconds —
 no login, no backend, drawn in your browser 👉
-[gitwrapped](https://aa199405c86db004c.app.workbuddy.host/?sharecode=CPC7U5NIYZ)
+[gitwrapped](https://fnhiq23.github.io/gitwrapped/)
 ```
 
 **要点：**
@@ -173,7 +173,7 @@ no login, no backend, drawn in your browser 👉
 在静态站新增 `embed.html`（一个只有按钮的极简页，约 20 行），外部站点贴：
 
 ```html
-<iframe src="https://aa199405c86db004c.app.workbuddy.host/embed.html?ref=partner-site"
+<iframe src="https://fnhiq23.github.io/gitwrapped/embed.html?ref=partner-site"
         width="360" height="72"
         style="border:0;overflow:hidden"
         title="Generate your GitHub Wrapped card"
@@ -198,7 +198,7 @@ no login, no backend, drawn in your browser 👉
   </style>
 </head>
 <body>
-  <a id="btn" href="https://aa199405c86db004c.app.workbuddy.host/?sharecode=CPC7U5NIYZ">
+  <a id="btn" href="https://fnhiq23.github.io/gitwrapped/">
     🎁 Generate my GitHub Wrapped card
   </a>
   <br><span>No login · no backend · drawn in your browser</span>
@@ -217,7 +217,7 @@ no login, no backend, drawn in your browser 👉
 
 ```html
 <script async
-  src="https://aa199405c86db004c.app.workbuddy.host/embed.js"
+  src="https://fnhiq23.github.io/gitwrapped/embed.js"
   data-ref="partner-site"></script>
 ```
 
@@ -229,7 +229,7 @@ no login, no backend, drawn in your browser 👉
   var ref = s && s.getAttribute('data-ref') ? s.getAttribute('data-ref') : 'embed';
   var btn = document.createElement('a');
   btn.textContent = '🎁 Generate my GitHub Wrapped card';
-  btn.href = 'https://aa199405c86db004c.app.workbuddy.host/?sharecode=CPC7U5NIYZ&ref=' + encodeURIComponent(ref);
+  btn.href = 'https://fnhiq23.github.io/gitwrapped/?ref=' + encodeURIComponent(ref);
   btn.target = '_blank';
   btn.rel = 'noopener';
   btn.style.cssText = 'display:inline-block;padding:12px 18px;border-radius:10px;' +

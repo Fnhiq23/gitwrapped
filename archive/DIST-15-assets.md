@@ -4,14 +4,14 @@
 >
 > 配套：`LAUNCH.md`（长文案）· `GROWTH.md`（打法与指标）。本文件**不重复**那些长文，只给可直接复制粘贴的分发零件。
 >
-> **落地页（所有链接都指向它，sharecode 必须保留）**：
-> `https://aa199405c86db004c.app.workbuddy.host/?sharecode=CPC7U5NIYZ`
+> **落地页（所有链接都指向它）**：
+> `https://fnhiq23.github.io/gitwrapped/`
 
 ---
 
 ## 0. 统一约定（复制前看一眼）
 
-- `sharecode=CPC7U5NIYZ` 是线上访问凭据，**任何渠道链接都必须带上**，且它是第一个参数，UTM 用 `&` 往后接。
+- GitHub Pages 是公开站点，**不需要任何访问凭据**；直接用干净 URL，UTM 用 `?` 起头即可。
 - 参数只加 `utm_source` / `utm_medium` / `utm_campaign` 三个，足够归因，别再加别的。
 - `utm_campaign` 全渠道统一填 `launch`；后续做"年度总结"第二波时改成 `year end`。
 - 英文 pitch 保留英文，其余全部中文。
@@ -34,27 +34,27 @@
 
 **ph · Product Hunt**
 ```
-https://aa199405c86db004c.app.workbuddy.host/?sharecode=CPC7U5NIYZ&utm_source=producthunt&utm_medium=referral&utm_campaign=launch
+https://fnhiq23.github.io/gitwrapped/?utm_source=producthunt&utm_medium=referral&utm_campaign=launch
 ```
 
 **x · X / Twitter**
 ```
-https://aa199405c86db004c.app.workbuddy.host/?sharecode=CPC7U5NIYZ&utm_source=twitter&utm_medium=social&utm_campaign=launch
+https://fnhiq23.github.io/gitwrapped/?utm_source=twitter&utm_medium=social&utm_campaign=launch
 ```
 
 **reddit · Reddit**
 ```
-https://aa199405c86db004c.app.workbuddy.host/?sharecode=CPC7U5NIYZ&utm_source=reddit&utm_medium=social&utm_campaign=launch
+https://fnhiq23.github.io/gitwrapped/?utm_source=reddit&utm_medium=social&utm_campaign=launch
 ```
 
 **hn · Hacker News**
 ```
-https://aa199405c86db004c.app.workbuddy.host/?sharecode=CPC7U5NIYZ&utm_source=hackernews&utm_medium=referral&utm_campaign=launch
+https://fnhiq23.github.io/gitwrapped/?utm_source=hackernews&utm_medium=referral&utm_campaign=launch
 ```
 
 **ih · Indie Hackers**
 ```
-https://aa199405c86db004c.app.workbuddy.host/?sharecode=CPC7U5NIYZ&utm_source=indiehackers&utm_medium=social&utm_campaign=launch
+https://fnhiq23.github.io/gitwrapped/?utm_source=indiehackers&utm_medium=social&utm_campaign=launch
 ```
 
 ### 1.3 无后端归因：已实现（GW-2026-017）
@@ -91,7 +91,7 @@ GitHub 早把 PushEvent 里的 commits 字段删了，可一堆 Wrapped 工具�
 
 我换成 Search API 的 total_count 才拿到精确数。零后端：静态页 + Canvas 本地画图 + 免费 CDN，不存数据，边际成本 $0。
 
-试试并找茬 → https://aa199405c86db004c.app.workbuddy.host/?sharecode=CPC7U5NIYZ&utm_source=twitter&utm_medium=social&utm_campaign=launch
+试试并找茬 → https://fnhiq23.github.io/gitwrapped/?utm_source=twitter&utm_medium=social&utm_campaign=launch
 ```
 - **Hook**：点名一个具体的技术坑，同行秒懂。
 - **CTA**：`试试并找茬` —— 技术人群吃"邀请批评"这一套，比"来看看"有效。
@@ -103,7 +103,7 @@ GitHub 早把 PushEvent 里的 commits 字段删了，可一堆 Wrapped 工具�
 
 所以我做了张卡片：commit 数、最活跃仓库、最长连续天数，一眼看完这三个月。像 Spotify Wrapped，但给开发者。没有登录，没有 Token。
 
-看看你的 90 天 → https://aa199405c86db004c.app.workbuddy.host/?sharecode=CPC7U5NIYZ&utm_source=twitter&utm_medium=social&utm_campaign=launch
+看看你的 90 天 → https://fnhiq23.github.io/gitwrapped/?utm_source=twitter&utm_medium=social&utm_campaign=launch
 ```
 - **Hook**：一句自嘲式痛点，"绿色方格"是所有开发者的共同记忆。
 - **CTA**：`看看你的 90 天` —— 低门槛好奇心驱动。
@@ -115,7 +115,7 @@ GitHub 早把 PushEvent 里的 commits 字段删了，可一堆 Wrapped 工具�
 
 最活跃的仓库，藏着一个人真实的工作重心。我把这些数字变成一张 1080×1350 的卡片——你敢看看自己是多少吗？
 
-输入用户名 → https://aa199405c86db004c.app.workbuddy.host/?sharecode=CPC7U5NIYZ&utm_source=twitter&utm_medium=social&utm_campaign=launch
+输入用户名 → https://fnhiq23.github.io/gitwrapped/?utm_source=twitter&utm_medium=social&utm_campaign=launch
 ```
 - **Hook**：先抛真实数字制造好奇和攀比。
 - **CTA**：`你敢看看自己是多少吗` —— 激发晒card 冲动，自带 UGC 引导。
