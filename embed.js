@@ -1,11 +1,11 @@
 /* GitWrapped embeddable button.
  * Usage on any site:
- *   <script async src="https://aa199405c86db004c.app.workbuddy.host/embed.js"
+ *   <script async src="https://fnhiq23.github.io/gitwrapped/embed.js"
  *           data-ref="partner-site"></script>
  * The data-ref value is passed to the landing page as &ref= for attribution.
  */
 (function () {
-  var BASE = 'https://aa199405c86db004c.app.workbuddy.host/?sharecode=CPC7U5NIYZ';
+  var BASE = 'https://fnhiq23.github.io/gitwrapped/';
   var ref = 'embed';
 
   // document.currentScript is null for async scripts; fall back to scanning
