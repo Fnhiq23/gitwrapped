@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GitWrapped · 全球推广 KPI 作战仪表盘</title>
+  <meta name="theme-color" content="#080a12" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <style>
+    :root {
+      --bg: #080a12;
+      --panel: rgba(255, 255, 255, 0.045);
+      --panel-border: rgba(255, 255, 255, 0.1);
+      --text: #f2f4f8;
+      --dim: #9aa3b2;
+      --accent: #7c5cff;
+      --accent-2: #00e0b8;
+      --warn: #ffd166;
+      --pink: #ff2e97;
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; min-height: 100vh; background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    }
+    .bg-grid {
+      position: fixed; inset: 0; z-index: -2;
+      background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 70% 50% at 50% 0%, #000 40%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 70% 50% at 50% 0%, #000 40%, transparent 100%);
+    }
+    .bg-glow {
+      position: fixed; top: -260px; left: 50%; transform: translateX(-50%);
+      width: 1100px; height: 580px; z-index: -1; pointer-events: none;
+      background: radial-gradient(ellipse at 32% 50%, rgba(124, 92, 255, 0.26), transparent 62%),
+        radial-gradient(ellipse at 72% 45%, rgba(0, 224, 184, 0.15), transparent 60%);
+      filter: blur(40px);
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px 64px; }
+    header.site-header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; padding: 26px 0 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 800; text-decoration: none; color: var(--text); }
+    .brand-mark {
+      width: 22px; height: 22px; border-radius: 7px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 22px rgba(124, 92, 255, 0.5);
+    }
+    .brand-accent { color: var(--accent-2); }
+    .back-link { color: var(--dim); text-decoration: none; font-size: 13px; font-weight: 700; }
+    .back-link:hover { color: var(--text); }
+    .hero { padding: 24px 0 8px; }
+    .badge {
+      display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.14em;
+      color: var(--accent-2); border: 1px solid rgba(0, 224, 184, 0.32);
+      background: rgba(0, 224, 184, 0.07); padding: 7px 13px; border-radius: 999px;
+    }
+    h1 { font-size: clamp(28px, 5vw, 46px); line-height: 1.14; margin: 18px 0 10px; letter-spacing: -0.02em; }
+    .grad { background: linear-gradient(90deg, var(--accent-2), var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero p { color: var(--dim); font-size: 14px; line-height: 1.7; margin: 0; max-width: 820px; }
+    .banner {
+      margin: 22px 0 4px; padding: 13px 16px; border-radius: 12px; font-size: 13px; line-height: 1.6;
+      background: rgba(124, 92, 255, 0.09); border: 1px solid rgba(124, 92, 255, 0.28); color: #d9d2ff;
+    }
+    .banner.local { background: rgba(0, 224, 184, 0.08); border-color: rgba(0, 224, 184, 0.3); color: #bff5e8; }
+    .banner.import { background: rgba(255, 209, 102, 0.08); border-color: rgba(255, 209, 102, 0.3); color: #ffe9b0; }
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 18px 0 26px; }
+    .kpi {
+      background: linear-gradient(160deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      border: 1px solid var(--panel-border); border-radius: var(--radius); padding: 18px;
+    }
+    .kpi .label { font-size: 11px; font-weight: 800; letter-spacing: 0.1em; color: var(--dim); text-transform: uppercase; }
+    .kpi .value { font-size: 32px; font-weight: 800; letter-spacing: -0.03em; margin: 8px 0 2px; }
+    .kpi .sub { font-size: 12px; color: var(--dim); }
+    .kpi .value.g2 { color: var(--accent-2); }
+    .kpi .value.g1 { color: #b9a6ff; }
+    .kpi .value.g3 { color: var(--warn); }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .grid.triple { grid-template-columns: 1fr 1fr 1fr; }
+    .panel {
+      background: var(--panel); border: 1px solid var(--panel-border); border-radius: var(--radius);
+      padding: 18px; min-width: 0;
+    }
+    .panel.wide { grid-column: 1 / -1; }
+    .panel h2 { font-size: 14px; margin: 0 0 4px; font-weight: 800; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .panel .hint { font-size: 12px; color: var(--dim); margin: 0 0 12px; line-height: 1.5; }
+    .tag {
+      font-size: 10px; font-weight: 800; letter-spacing: 0.04em; padding: 3px 8px; border-radius: 999px;
+      color: var(--warn); border: 1px solid rgba(255, 209, 102, 0.35); background: rgba(255, 209, 102, 0.08);
+    }
+    canvas { display: block; width: 100%; }
+    .legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 12px; }
+    .legend span { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; color: var(--dim); }
+    .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid rgba(255,255,255,0.07); }
+    th { color: var(--dim); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; }
+    td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .rev-nums { display: flex; gap: 18px; flex-wrap: wrap; margin: 4px 0 12px; }
+    .rev-nums div { flex: 1; min-width: 90px; }
+    .rev-nums .n { font-size: 22px; font-weight: 800; }
+    .rev-nums .n.g2 { color: var(--accent-2); }
+    .rev-nums .l { font-size: 11px; color: var(--dim); }
+    .bar-track { height: 12px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; margin: 6px 0 4px; }
+    .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width .4s; }
+    .bar-cap { display: flex; justify-content: space-between; font-size: 11px; color: var(--dim); }
+    .spec-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .spec {
+      background: linear-gradient(160deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015));
+      border: 1px solid var(--panel-border); border-radius: 14px; padding: 14px;
+    }
+    .spec .top { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .spec .avatar {
+      width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center;
+      font-size: 13px; font-weight: 900; color: #08111a;
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+    }
+    .spec .nm { font-weight: 800; font-size: 14px; }
+    .spec .role { font-size: 11px; color: var(--dim); }
+    .spec .kpi-name { font-size: 12px; color: #cfc6ff; margin: 6px 0 2px; font-weight: 700; }
+    .spec .kpi-val { font-size: 19px; font-weight: 800; }
+    .spec .kpi-val small { font-size: 12px; color: var(--dim); font-weight: 600; }
+    .spec .bar-track { height: 9px; margin: 8px 0 4px; }
+    .spec .pct { font-size: 11px; color: var(--accent-2); font-weight: 800; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 8px; }
+    button {
+      font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; border-radius: 11px;
+      padding: 11px 16px; border: 1px solid var(--panel-border); color: var(--text);
+      background: rgba(255,255,255,0.05); transition: filter .18s, background .18s;
+    }
+    button:hover { filter: brightness(1.18); }
+    button.primary { border: 0; color: #08111a; background: linear-gradient(135deg, var(--accent-2), #00b8ff); }
+    textarea {
+      width: 100%; min-height: 120px; resize: vertical; font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: #d7e9e4; background: rgba(0,0,0,0.32); border: 1px solid var(--panel-border); border-radius: 12px; padding: 12px;
+    }
+    textarea::placeholder { color: #6c7484; }
+    details.help { margin-top: 24px; background: var(--panel); border: 1px solid var(--panel-border); border-radius: var(--radius); padding: 16px 18px; }
+    details.help summary { cursor: pointer; font-weight: 800; font-size: 14px; }
+    details.help[open] summary { margin-bottom: 12px; }
+    .help ol, .help ul { color: var(--dim); font-size: 13px; line-height: 1.8; padding-left: 20px; margin: 8px 0; }
+    .help strong { color: var(--text); }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; color: #cfc6ff; }
+    pre { background: rgba(0,0,0,0.38); border: 1px solid var(--panel-border); border-radius: 12px; padding: 14px; overflow-x: auto; font-size: 12px; line-height: 1.6; color: #d7e9e4; }
+    .foot { color: var(--dim); font-size: 12px; text-align: center; margin-top: 28px; }
+    @media (max-width: 860px) {
+      .kpis { grid-template-columns: 1fr 1fr; }
+      .grid, .grid.triple { grid-template-columns: 1fr; }
+      .spec-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 520px) { .spec-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <header class="site-header">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Git<span class="brand-accent">Wrapped</span></span>
+      </a>
+      <a class="back-link" href="dashboard.html">&larr; 返回旧仪表盘</a>
+    </header>
+
+    <section class="hero">
+      <span class="badge">GLOBAL GROWTH · KPI WAR ROOM · LOCAL ONLY</span>
+      <h1>全球推广，<span class="grad">一屏作战。</span></h1>
+      <p>
+        六专员全球增长作战仪表盘：平台漏斗、全球覆盖、收入追踪、内容日历热力图、专员 KPI 一屏看清。
+        全部在<strong>本地浏览器</strong>计算，零后端、零上传、无 CDN 依赖。打开即载入示例数据，点「读取本机真实数据」或粘贴 JSON 即可换成真实值。
+      </p>
+    </section>
+
+    <div id="banner" class="banner" role="status"></div>
+
+    <section class="kpis" aria-label="关键数字">
+      <div class="kpi"><div class="label">落地页访问</div><div class="value" id="kpiVisits">0</div><div class="sub">各平台入口汇总 · view</div></div>
+      <div class="kpi"><div class="label">累计收入</div><div class="value g2" id="kpiRevenue">$0</div><div class="sub">订单数 × 客单价 $5</div></div>
+      <div class="kpi"><div class="label">订单数</div><div class="value g1" id="kpiOrders">0</div><div class="sub">pay-confirm 解锁数</div></div>
+      <div class="kpi"><div class="label">客单价</div><div class="value g3" id="kpiAov">$5</div><div class="sub">固定 $5 / 单</div></div>
+    </section>
+
+    <section class="grid">
+      <div class="panel wide">
+        <h2>平台漏斗 <span class="tag">示例数据 · 填入真实数据</span></h2>
+        <p class="hint">dev.to / Hashnode / GitHub / SEO 长尾页 → 落地页访问 → 生成卡片 → 下载 → 付款解锁，每一环换算率。</p>
+        <canvas id="funnelChart" data-h="390" aria-label="平台转化漏斗"></canvas>
+      </div>
+
+      <div class="panel">
+        <h2>全球覆盖地图 <span class="tag">示例数据 · 填入真实数据</span></h2>
+        <p class="hint">来源字段（UTM / ref）按「来源→地区」映射聚合，气泡大小 = 访问占比。</p>
+        <canvas id="worldChart" data-h="250" aria-label="简化世界地图地区分布"></canvas>
+        <div class="legend" id="worldLegend"></div>
+      </div>
+
+      <div class="panel">
+        <h2>地区分布条形图 <span class="tag">填入真实数据</span></h2>
+        <p class="hint">北美 / 欧洲 / 亚太 / 其他，与地图同源。</p>
+        <canvas id="regionChart" data-h="250" aria-label="地区访问条形图"></canvas>
+      </div>
+
+      <div class="panel">
+        <h2>收入追踪 <span class="tag">示例数据 · 填入真实数据</span></h2>
+        <p class="hint">累计收入 / 订单数 / 客单价 $5 / 月目标 $100 进度。</p>
+        <canvas id="revenueGauge" data-h="190" aria-label="月目标进度环"></canvas>
+        <div class="rev-nums">
+          <div><div class="n g2" id="revTotal">$0</div><div class="l">累计收入</div></div>
+          <div><div class="n" id="revOrders">0</div><div class="l">订单数</div></div>
+          <div><div class="n" id="revAov">$5</div><div class="l">客单价</div></div>
+        </div>
+        <div class="bar-track"><div class="bar-fill" id="revBar" style="width:0%"></div></div>
+        <div class="bar-cap"><span id="revCap">$0 / $100</span><span id="revPct">0%</span></div>
+      </div>
+
+      <div class="panel">
+        <h2>地区明细 <span class="tag">填入真实数据</span></h2>
+        <p class="hint">便于复制到表格核对。</p>
+        <table>
+          <thead><tr><th>地区</th><th class="num">访问</th><th class="num">占比</th></tr></thead>
+          <tbody id="regionTable"></tbody>
+        </table>
+      </div>
+
+      <div class="panel wide">
+        <h2>内容发布日历热力图（近 30 天） <span class="tag">示例数据 · 填入真实数据</span></h2>
+        <p class="hint">各平台每日发帖篇数；颜色越亮 = 发得越多。来源：发布 state（gw_publish_log）。</p>
+        <canvas id="heatChart" data-h="240" aria-label="30天内容发布热力图"></canvas>
+        <div class="legend">
+          <span><i class="dot" style="background:rgba(255,255,255,0.08)"></i>0</span>
+          <span><i class="dot" style="background:rgba(124,92,255,0.4)"></i>1</span>
+          <span><i class="dot" style="background:rgba(124,92,255,0.75)"></i>2</span>
+          <span><i class="dot" style="background:#00e0b8"></i>3+</span>
+        </div>
+      </div>
+
+      <div class="panel wide">
+        <h2>六专员 KPI 卡片 <span class="tag">占位数据 · 填入真实数据</span></h2>
+        <p class="hint">当前值 / 目标值 / 完成度。每个值都可从下方 JSON 导入替换。</p>
+        <div class="spec-grid" id="specGrid"></div>
+      </div>
+    </section>
+
+    <section class="panel wide" style="margin-top:16px;">
+      <h2>数据导入导出 <span class="tag">本地计算 · 零上传</span></h2>
+      <p class="hint">粘贴 JSON（结构见下）→ 本地计算 → 导出 CSV。所有数据只留在这个浏览器，不发送到任何服务器。</p>
+      <div class="actions" style="margin-top:6px;">
+        <button type="button" id="localBtn">读取本机真实数据</button>
+        <button type="button" id="sampleBtn">恢复示例数据</button>
+        <button type="button" id="importBtn" class="primary">导入 JSON</button>
+        <button type="button" id="exportBtn">导出 CSV</button>
+        <button type="button" id="copyBtn">复制示例 JSON</button>
+      </div>
+      <textarea id="jsonInput" placeholder="在此粘贴 JSON，例如从上方「复制示例 JSON」取得的结构，改成真实数据后再点『导入 JSON』"></textarea>
+      <p class="hint" id="actionHint" style="font-size:12px;color:var(--dim);margin:8px 0 0;"></p>
+    </section>
+
+    <details class="help">
+      <summary>数据从哪来 / 如何填真实数据（先看一眼）</summary>
+      <ol>
+        <li><strong>零后端：</strong>本页只做本地计算，不 fetch、不上传、不用 CDN；浏览器关掉后数据仍在你的 localStorage 里（导入的内容不会自动写回，除非你手动写）。</li>
+        <li><strong>示例数据：</strong>打开即显示占位值，便于看效果；所有占位处均标有「填入真实数据」标签。</li>
+        <li><strong>本机真实数据：</strong>点「读取本机真实数据」会读 <code>gw_visits</code>、<code>gw_funnel</code>（步骤 view/submit/generate-ok/download/pay-click/pay-confirm）、<code>gw_source</code>、<code>gw_unlocked</code> 并折算 KPI；缺的字段仍用示例补齐。</li>
+        <li><strong>发布日历：</strong>读 <code>gw_publish_log</code>（数组，元素形如 <code>{date:"2026-11-28", platform:"dev.to", count:2}</code>）。该键尚未由产品写入，需按文档手工/脚本维护。</li>
+        <li><strong>专员 KPI / 收入目标：</strong>用 JSON 导入覆盖，字段结构与「复制示例 JSON」一致。金额真实值以 PayPal 后台为准，$5 为固定客单价。</li>
+        <li><strong>换设备汇总：</strong>零后端无法自动跨设备合并；可逐台导出 CSV 后人工汇总，或把 JSON 发回统一导入。</li>
+      </ol>
+      <p style="color:var(--dim);font-size:13px;">字段与口径详见 <code>archive/KPI-37-growth.md</code>。</p>
+    </details>
+
+    <div class="foot">GitWrapped · Global Growth KPI War Room · Data stays in your browser. No servers.</div>
+  </div>
+
+  <script>
+  'use strict';
+  (function () {
+    var COLORS = ['#7c5cff', '#00e0b8', '#ff2e97', '#ffd166', '#00d9f5', '#9aa3b2', '#ff8a00', '#7b2fff'];
+    var REGION_COLORS = { '北美': '#7c5cff', '欧洲': '#00d9f5', '亚太': '#00e0b8', '其他': '#ffd166' };
+    var PLATFORMS = ['dev.to', 'Hashnode', 'GitHub', 'SEO长尾', 'X/社媒'];
+    var SOURCE_REGION = {
+      'dev.to': '北美', 'hashnode': '亚太', 'github': '北美', 'seo-longtail': '欧洲',
+      'seo': '欧洲', 'twitter': '其他', 'x': '其他', 'reddit': '北美', 'linkedin': '欧洲', 'direct': '其他'
+    };
+    var CONTINENTS = [
+      [[80,110],[250,90],[305,140],[280,205],[230,215],[200,265],[150,235],[118,182],[80,160]],
+      [[252,262],[322,250],[332,322],[300,422],[270,462],[250,382],[236,312]],
+      [[460,130],[560,120],[582,162],[540,192],[490,186],[460,160]],
+      [[470,202],[580,196],[602,262],[560,360],[510,382],[480,300],[458,240]],
+      [[582,90],[860,80],[922,140],[880,222],[760,242],[660,230],[600,190],[582,140]],
+      [[820,352],[920,340],[942,400],[880,432],[820,410]]
+    ];
+    var REGION_POINTS = [
+      { name: '北美', x: 190, y: 168 }, { name: '欧洲', x: 520, y: 158 },
+      { name: '亚太', x: 770, y: 180 }, { name: '其他', x: 560, y: 330 }
+    ];
+    var STAGE_DEFS = [
+      { key: 'view', label: '1  落地页访问', color: '#7c5cff' },
+      { key: 'generate-ok', label: '2  生成卡片', color: '#00d9f5' },
+      { key: 'download', label: '3  下载卡片', color: '#00e0b8' },
+      { key: 'pay-click', label: '4  点击付款', color: '#ffd166' },
+      { key: 'pay-confirm', label: '5  付款解锁', color: '#ff2e97' }
+    ];
+
+    function clone(o) { return JSON.parse(JSON.stringify(o)); }
+    function num(v, fb) { var n = parseInt(v, 10); return isFinite(n) ? n : fb; }
+    function sumObj(o) { var t = 0; for (var k in o) { if (Object.prototype.hasOwnProperty.call(o, k)) t += num(o[k], 0); } return t; }
+    function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+    function parseJ(s, fb) { if (!s) return fb; try { return JSON.parse(s); } catch (e) { return fb; } }
+
+    function last30Days() {
+      var out = [], t = new Date();
+      t.setHours(0, 0, 0, 0);
+      for (var d = 29; d >= 0; d--) {
+        out.push(new Date(t.getTime() - d * 86400000).toISOString().slice(0, 10));
+      }
+      return out;
+    }
+
+    function makeSamplePublish() {
+      var rows = [], days = last30Days();
+      days.forEach(function (ds, d) {
+        PLATFORMS.forEach(function (p, pi) {
+          var n = (d * 7 + pi * 3) % 5 === 0 ? 0 : ((d + pi * 2) % 3) + 1;
+          if (n > 0) rows.push({ date: ds, platform: p, count: n });
+        });
+      });
+      return rows;
+    }
+
+    var SAMPLE = {
+      meta: { mode: 'sample' },
+      sources: { 'dev.to': 1240, 'hashnode': 860, 'github': 720, 'seo-longtail': 1180, 'twitter': 340, 'direct': 180 },
+      funnel: { 'view': 4520, 'generate-ok': 1520, 'download': 860, 'pay-click': 240, 'pay-confirm': 18 },
+      regions: { '北美': 1820, '欧洲': 1240, '亚太': 980, '其他': 480 },
+      revenue: { orders: 18, unitPrice: 5, target: 100 },
+      publishLog: makeSamplePublish(),
+      specialists: [
+        { name: '罗盘', role: '渠道侦察 / 情报导航', kpi: '有效渠道数', current: 8, target: 10, unit: '个' },
+        { name: '笔锋', role: '内容创作 / 发布弹药', kpi: '月度发布篇数', current: 18, target: 30, unit: '篇' },
+        { name: '齿轮', role: '工程 / CRO 优化', kpi: '访问→生成转化率', current: 33.6, target: 45, unit: '%' },
+        { name: '蛛网', role: 'SEO 矩阵 / 分发网络', kpi: '长尾页收录数', current: 6, target: 12, unit: '页' },
+        { name: '账房', role: '数据洞察 / 仪表盘', kpi: '埋点覆盖率', current: 70, target: 100, unit: '%' },
+        { name: '猎金', role: '变现 / 收入增长', kpi: '月度收入', current: 90, target: 100, unit: '$' }
+      ]
+    };
+
+    var state = clone(SAMPLE);
+    var mode = 'sample';
+
+    function normalize(raw) {
+      raw = raw && typeof raw === 'object' ? raw : {};
+      var out = clone(SAMPLE);
+      function mergeNum(dst, src) {
+        if (!src || typeof src !== 'object') return;
+        Object.keys(src).forEach(function (k) { dst[k] = Math.max(0, num(src[k], 0)); });
+      }
+      mergeNum(out.sources, raw.sources);
+      mergeNum(out.funnel, raw.funnel);
+      mergeNum(out.regions, raw.regions);
+      if (raw.revenue && typeof raw.revenue === 'object') {
+        out.revenue.orders = Math.max(0, num(raw.revenue.orders, out.revenue.orders));
+        out.revenue.unitPrice = Math.max(0, num(raw.revenue.unitPrice, out.revenue.unitPrice));
+        out.revenue.target = Math.max(1, num(raw.revenue.target, out.revenue.target));
+      }
+      if (Array.isArray(raw.publishLog)) {
+        out.publishLog = raw.publishLog.filter(function (r) { return r && r.date && r.platform; })
+          .map(function (r) { return { date: String(r.date).slice(0, 10), platform: String(r.platform).slice(0, 24), count: Math.max(0, num(r.count, 0)) }; });
+      }
+      if (Array.isArray(raw.specialists) && raw.specialists.length) {
+        out.specialists = raw.specialists.slice(0, 12).map(function (s, i) {
+          s = s || {};
+          return {
+            name: String(s.name || ('专员' + (i + 1))).slice(0, 12),
+            role: String(s.role || '未命名职责').slice(0, 40),
+            kpi: String(s.kpi || '核心指标').slice(0, 30),
+            current: Math.max(0, parseFloat(s.current) || 0),
+            target: Math.max(1, parseFloat(s.target) || 1),
+            unit: String(s.unit || '').slice(0, 6)
+          };
+        });
+      }
+      return out;
+    }
+
+    function loadLocal() {
+      var vis = Math.max(0, num(lsGet('gw_visits'), 0));
+      var fun = parseJ(lsGet('gw_funnel'), []);
+      if (!Array.isArray(fun)) fun = [];
+      var rec = parseJ(lsGet('gw_source'), null);
+      var unlocked = lsGet('gw_unlocked') === '1';
+      if (!fun.length && !vis) {
+        setHint('本机没有 gw_visits / gw_funnel 记录；仍显示示例数据。');
+        return;
+      }
+      var counts = {}, src = {};
+      fun.forEach(function (e) {
+        if (!e || !e.step) return;
+        counts[e.step] = (counts[e.step] || 0) + 1;
+        var s = String(e.source || 'direct');
+        src[s] = (src[s] || 0) + 1;
+      });
+      if (vis) counts.view = Math.max(counts.view || 0, vis);
+      var regions = { '北美': 0, '欧洲': 0, '亚太': 0, '其他': 0 };
+      Object.keys(src).forEach(function (k) {
+        var r = SOURCE_REGION[k.toLowerCase()] || '其他';
+        regions[r] += src[k];
+      });
+      if (!sumObj(regions)) regions = { '北美': 0, '欧洲': 0, '亚太': 0, '其他': counts.view || 0 };
+      var orders = counts['pay-confirm'] || (unlocked ? 1 : 0);
+      state = normalize({
+        sources: src, funnel: counts, regions: regions,
+        revenue: { orders: orders, unitPrice: 5, target: 100 },
+        publishLog: parseJ(lsGet('gw_publish_log'), []) || [],
+        specialists: parseJ(lsGet('gw_kpi'), []) || []
+      });
+      if (rec && rec.source && !Object.keys(src).length) state.sources[String(rec.source).slice(0, 40)] = vis;
+      mode = 'local';
+      render();
+      setHint('已读取本机 gw_visits / gw_funnel 等真实数据并折算 KPI。');
+    }
+
+    function setBanner(text, cls) {
+      var el = document.getElementById('banner');
+      el.textContent = text;
+      el.className = 'banner' + (cls ? ' ' + cls : '');
+    }
+    function setHint(t) { document.getElementById('actionHint').textContent = t; }
+
+    function setup(id) {
+      var c = document.getElementById(id);
+      var dpr = window.devicePixelRatio || 1;
+      var w = Math.max(280, Math.round(c.getBoundingClientRect().width));
+      var h = parseInt(c.getAttribute('data-h'), 10) || 240;
+      c.width = Math.round(w * dpr);
+      c.height = Math.round(h * dpr);
+      c.style.height = h + 'px';
+      var ctx = c.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      return { c: ctx, w: w, h: h };
+    }
+    function roundRect(c, x, y, w, h, r) {
+      r = Math.min(r, w / 2, h / 2);
+      c.beginPath();
+      c.moveTo(x + r, y);
+      c.arcTo(x + w, y, x + w, y + h, r);
+      c.arcTo(x + w, y + h, x, y + h, r);
+      c.arcTo(x, y + h, x, y, r);
+      c.arcTo(x, y, x + w, y, r);
+      c.closePath();
+    }
+    function fmtPct(a, b) { return b > 0 ? (a / b * 100).toFixed(1) + '%' : '0.0%'; }
+
+    function drawFunnel() {
+      var s = setup('funnelChart'), c = s.c, W = s.w;
+      var entries = Object.keys(state.sources).map(function (k) { return { k: k, v: num(state.sources[k], 0) }; })
+        .sort(function (a, b) { return b.v - a.v; }).slice(0, 6);
+      var totalSrc = sumObj(state.sources) || 1;
+      c.textAlign = 'left'; c.fillStyle = '#9aa3b2'; c.font = '800 11px sans-serif';
+      c.fillText('入口平台 → 落地页访问', 10, 15);
+      var y = 22;
+      entries.forEach(function (e, i) {
+        var share = e.v / totalSrc;
+        c.textAlign = 'left'; c.fillStyle = '#f2f4f8'; c.font = '600 12px sans-serif';
+        c.fillText(e.k, 10, y + 11);
+        var bx = 108, bw = Math.max(5, share * (W - 220));
+        var g = c.createLinearGradient(bx, y + 3, bx + bw, y + 3);
+        g.addColorStop(0, COLORS[i % COLORS.length]); g.addColorStop(1, 'rgba(255,255,255,0.12)');
+        c.fillStyle = g; roundRect(c, bx, y + 2, bw, 13, 6); c.fill();
+        c.textAlign = 'right'; c.fillStyle = '#9aa3b2'; c.font = '600 11px sans-serif';
+        c.fillText(e.v + '  ' + Math.round(share * 100) + '%', W - 10, y + 12);
+        y += 22;
+      });
+      y += 6;
+      c.strokeStyle = 'rgba(255,255,255,0.12)'; c.beginPath(); c.moveTo(10, y); c.lineTo(W - 10, y); c.stroke();
+      y += 18;
+      c.textAlign = 'left'; c.fillStyle = '#9aa3b2'; c.font = '800 11px sans-serif';
+      c.fillText('落地页访问 → 生成 → 下载 → 付款解锁', 10, y);
+      y += 10;
+      var base = Math.max(1, num(state.funnel.view, 0)), prev = null;
+      STAGE_DEFS.forEach(function (st, i) {
+        var v = Math.max(0, num(state.funnel[st.key], 0));
+        var ry = y + i * 43;
+        c.textAlign = 'left'; c.fillStyle = '#f2f4f8'; c.font = '700 12px sans-serif';
+        c.fillText(st.label, 10, ry + 14);
+        var stepTxt = prev === null ? '' : ' · 环节 ' + fmtPct(v, prev);
+        c.textAlign = 'right'; c.fillStyle = '#9aa3b2'; c.font = '600 11px sans-serif';
+        c.fillText(v + '  (' + fmtPct(v, base) + ')' + stepTxt, W - 10, ry + 14);
+        var bw = Math.max(6, (v / base) * (W - 24));
+        var g = c.createLinearGradient(12, ry + 20, 12 + bw, ry + 20);
+        g.addColorStop(0, st.color); g.addColorStop(1, 'rgba(255,255,255,0.14)');
+        c.fillStyle = g; roundRect(c, 12, ry + 20, bw, 16, 8); c.fill();
+        prev = v;
+      });
+    }
+
+    function drawWorld() {
+      var s = setup('worldChart'), c = s.c, W = s.w, H = s.h;
+      var sc = Math.min((W - 16) / 1000, (H - 10) / 500);
+      var ox = (W - 1000 * sc) / 2, oy = (H - 500 * sc) / 2;
+      c.save(); c.translate(ox, oy); c.scale(sc, sc);
+      c.strokeStyle = 'rgba(255,255,255,0.04)'; c.lineWidth = 1;
+      for (var gx = 0; gx <= 1000; gx += 100) { c.beginPath(); c.moveTo(gx, 0); c.lineTo(gx, 500); c.stroke(); }
+      for (var gy = 0; gy <= 500; gy += 100) { c.beginPath(); c.moveTo(0, gy); c.lineTo(1000, gy); c.stroke(); }
+      CONTINENTS.forEach(function (poly) {
+        c.beginPath();
+        poly.forEach(function (p, i) { if (i === 0) c.moveTo(p[0], p[1]); else c.lineTo(p[0], p[1]); });
+        c.closePath();
+        c.fillStyle = 'rgba(124,92,255,0.13)'; c.fill();
+        c.strokeStyle = 'rgba(124,92,255,0.42)'; c.lineWidth = 2; c.stroke();
+      });
+      var total = sumObj(state.regions) || 1;
+      REGION_POINTS.forEach(function (rp) {
+        var v = Math.max(0, num(state.regions[rp.name], 0));
+        var share = v / total;
+        var radius = 14 + share * 60;
+        var gr = c.createRadialGradient(rp.x, rp.y, 2, rp.x, rp.y, radius);
+        gr.addColorStop(0, 'rgba(0,224,184,0.55)'); gr.addColorStop(1, 'rgba(0,224,184,0)');
+        c.beginPath(); c.arc(rp.x, rp.y, radius, 0, Math.PI * 2); c.fillStyle = gr; c.fill();
+        c.beginPath(); c.arc(rp.x, rp.y, 5, 0, Math.PI * 2); c.fillStyle = '#00e0b8'; c.fill();
+        c.fillStyle = '#d9d2ff'; c.font = '700 19px sans-serif'; c.textAlign = 'center';
+        c.fillText(rp.name + ' ' + v, rp.x, rp.y - radius - 6);
+      });
+      c.restore();
+
+      var leg = document.getElementById('worldLegend'); leg.innerHTML = '';
+      REGION_POINTS.forEach(function (rp) {
+        var sp = document.createElement('span'), dot = document.createElement('i');
+        dot.className = 'dot'; dot.style.background = REGION_COLORS[rp.name];
+        sp.appendChild(dot);
+        sp.appendChild(document.createTextNode(rp.name + ' ' + Math.round(num(state.regions[rp.name], 0) / total * 100) + '%'));
+        leg.appendChild(sp);
+      });
+    }
+
+    function drawRegion() {
+      var s = setup('regionChart'), c = s.c, W = s.w, H = s.h;
+      var total = sumObj(state.regions) || 1;
+      var pad = { l: 46, r: 40, t: 14, b: 22 };
+      var ph = H - pad.t - pad.b, pw = W - pad.l - pad.r;
+      var rowH = ph / 4;
+      REGION_POINTS.forEach(function (rp, i) {
+        var v = Math.max(0, num(state.regions[rp.name], 0));
+        var y = pad.t + i * rowH;
+        c.fillStyle = '#f2f4f8'; c.font = '700 12px sans-serif'; c.textAlign = 'left';
+        c.fillText(rp.name, 4, y + rowH / 2 + 4);
+        var bw = Math.max(4, (v / total) * pw);
+        var g = c.createLinearGradient(pad.l, y, pad.l + bw, y);
+        g.addColorStop(0, REGION_COLORS[rp.name]); g.addColorStop(1, 'rgba(255,255,255,0.12)');
+        c.fillStyle = g; roundRect(c, pad.l, y + 7, bw, rowH - 16, 7); c.fill();
+        c.fillStyle = '#9aa3b2'; c.font = '600 11px sans-serif'; c.textAlign = 'right';
+        c.fillText(v + '  ' + Math.round(v / total * 100) + '%', W - 4, y + rowH / 2 + 4);
+      });
+    }
+
+    function drawRevenueGauge() {
+      var s = setup('revenueGauge'), c = s.c;
+      var cx = s.w / 2, cy = s.h / 2 + 6, R = Math.min(cx, cy) - 16;
+      var rev = num(state.revenue.orders, 0) * num(state.revenue.unitPrice, 0);
+      var target = Math.max(1, num(state.revenue.target, 1));
+      var pct = Math.max(0, Math.min(1, rev / target));
+      var a0 = Math.PI * 0.75, a1 = Math.PI * 2.25;
+      c.lineCap = 'round'; c.lineWidth = 16;
+      c.strokeStyle = 'rgba(255,255,255,0.08)';
+      c.beginPath(); c.arc(cx, cy, R, a0, a1); c.stroke();
+      var g = c.createLinearGradient(cx - R, cy - R, cx + R, cy + R);
+      g.addColorStop(0, '#7c5cff'); g.addColorStop(1, '#00e0b8');
+      c.strokeStyle = g;
+      c.beginPath(); c.arc(cx, cy, R, a0, a0 + (a1 - a0) * pct); c.stroke();
+      c.textAlign = 'center';
+      c.fillStyle = '#f2f4f8'; c.font = '800 30px sans-serif'; c.fillText(Math.round(pct * 100) + '%', cx, cy + 8);
+      c.fillStyle = '#9aa3b2'; c.font = '700 11px sans-serif'; c.fillText('月目标进度', cx, cy + 28);
+    }
+
+    function drawHeat() {
+      var s = setup('heatChart'), c = s.c, W = s.w, H = s.h;
+      var days = last30Days();
+      var left = 76, top = 22, bottom = 22;
+      var cw = (W - left - 10) / days.length, ch = Math.min(26, (H - top - bottom) / PLATFORMS.length);
+      var idx = {};
+      state.publishLog.forEach(function (r) {
+        if (!r || !r.date) return;
+        var key = r.date + '|' + r.platform;
+        idx[key] = (idx[key] || 0) + Math.max(0, num(r.count, 0));
+      });
+      c.fillStyle = '#9aa3b2'; c.font = '700 10px sans-serif';
+      days.forEach(function (d, i) {
+        if (i % 5 === 0 || i === days.length - 1) {
+          c.textAlign = 'center'; c.fillStyle = '#6c7484';
+          c.fillText(d.slice(5), left + i * cw + cw / 2, top - 6);
+        }
+      });
+      PLATFORMS.forEach(function (p, ri) {
+        var y = top + ri * ch;
+        c.textAlign = 'right'; c.fillStyle = '#9aa3b2'; c.font = '600 11px sans-serif';
+        c.fillText(p, left - 8, y + ch / 2 + 4);
+        days.forEach(function (d, di) {
+          var n = idx[d + '|' + p] || 0;
+          var fill = n === 0 ? 'rgba(255,255,255,0.045)'
+            : n === 1 ? 'rgba(124,92,255,0.4)'
+            : n === 2 ? 'rgba(124,92,255,0.78)' : '#00e0b8';
+          c.fillStyle = fill;
+          roundRect(c, left + di * cw + 1, y + 1, Math.max(2, cw - 2), Math.max(2, ch - 2), 3); c.fill();
+        });
+      });
+    }
+
+    function renderTable() {
+      var tb = document.getElementById('regionTable'); tb.innerHTML = '';
+      var total = sumObj(state.regions) || 1;
+      REGION_POINTS.forEach(function (rp) {
+        var v = num(state.regions[rp.name], 0), tr = document.createElement('tr');
+        var a = document.createElement('td'); a.textContent = rp.name;
+        var b = document.createElement('td'); b.className = 'num'; b.textContent = v;
+        var d = document.createElement('td'); d.className = 'num'; d.textContent = Math.round(v / total * 100) + '%';
+        tr.appendChild(a); tr.appendChild(b); tr.appendChild(d); tb.appendChild(tr);
+      });
+    }
+
+    function renderSpecs() {
+      var wrap = document.getElementById('specGrid'); wrap.innerHTML = '';
+      state.specialists.forEach(function (sp, i) {
+        var pct = Math.max(0, Math.min(100, sp.current / sp.target * 100));
+        var card = document.createElement('div'); card.className = 'spec';
+        var top = document.createElement('div'); top.className = 'top';
+        var av = document.createElement('div'); av.className = 'avatar';
+        av.style.background = 'linear-gradient(135deg,' + COLORS[i % COLORS.length] + ',#00e0b8)';
+        av.textContent = sp.name.slice(0, 1);
+        var box = document.createElement('div');
+        var nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = sp.name;
+        var role = document.createElement('div'); role.className = 'role'; role.textContent = sp.role;
+        box.appendChild(nm); box.appendChild(role); top.appendChild(av); top.appendChild(box);
+        var kn = document.createElement('div'); kn.className = 'kpi-name'; kn.textContent = sp.kpi;
+        var kv = document.createElement('div'); kv.className = 'kpi-val';
+        kv.appendChild(document.createTextNode(String(sp.current) + ' '));
+        var sm = document.createElement('small'); sm.textContent = '/ ' + sp.target + sp.unit; kv.appendChild(sm);
+        var track = document.createElement('div'); track.className = 'bar-track';
+        var fill = document.createElement('div'); fill.className = 'bar-fill'; fill.style.width = pct.toFixed(1) + '%';
+        track.appendChild(fill);
+        var pc = document.createElement('div'); pc.className = 'pct'; pc.textContent = '完成度 ' + pct.toFixed(0) + '%';
+        card.appendChild(top); card.appendChild(kn); card.appendChild(kv); card.appendChild(track); card.appendChild(pc);
+        wrap.appendChild(card);
+      });
+    }
+
+    function render() {
+      var visits = num(state.funnel.view, 0);
+      var orders = num(state.revenue.orders, 0);
+      var price = num(state.revenue.unitPrice, 0);
+      var target = Math.max(1, num(state.revenue.target, 1));
+      var rev = orders * price;
+      var pct = Math.min(100, rev / target * 100);
+      document.getElementById('kpiVisits').textContent = visits;
+      document.getElementById('kpiRevenue').textContent = '$' + rev;
+      document.getElementById('kpiOrders').textContent = orders;
+      document.getElementById('kpiAov').textContent = '$' + price;
+      document.getElementById('revTotal').textContent = '$' + rev;
+      document.getElementById('revOrders').textContent = orders;
+      document.getElementById('revAov').textContent = '$' + price;
+      document.getElementById('revBar').style.width = pct.toFixed(1) + '%';
+      document.getElementById('revCap').textContent = '$' + rev + ' / $' + target;
+      document.getElementById('revPct').textContent = pct.toFixed(0) + '%';
+      drawFunnel(); drawWorld(); drawRegion(); drawRevenueGauge(); drawHeat();
+      renderTable(); renderSpecs();
+      if (mode === 'local') setBanner('当前显示：本机 localStorage 真实数据（gw_visits / gw_funnel / gw_source / gw_unlocked）。所有计算在本地完成，零上传。', 'local');
+      else if (mode === 'import') setBanner('当前显示：你粘贴的 JSON 数据（仅在本地浏览器计算，没有上传）。可导出 CSV 留档。', 'import');
+      else setBanner('当前显示：示例数据（占位）。点「读取本机真实数据」或粘贴 JSON 换真实值。所有数据只在这台设备的浏览器里，零后端。', '');
+    }
+
+    function csvCell(v) {
+      var s = String(v === null || v === undefined ? '' : v);
+      return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+    }
+    function exportCSV() {
+      var rows = [['section', 'label', 'value', 'extra']];
+      rows.push(['kpi', 'total_visits', num(state.funnel.view, 0), '']);
+      rows.push(['kpi', 'revenue_usd', num(state.revenue.orders, 0) * num(state.revenue.unitPrice, 0), '估算']);
+      rows.push(['kpi', 'orders', num(state.revenue.orders, 0), '']);
+      rows.push(['kpi', 'unit_price_usd', num(state.revenue.unitPrice, 0), '']);
+      Object.keys(state.sources).forEach(function (k) { rows.push(['source', k, num(state.sources[k], 0), '']); });
+      STAGE_DEFS.forEach(function (st) { rows.push(['funnel', st.key, num(state.funnel[st.key], 0), '']); });
+      REGION_POINTS.forEach(function (rp) { rows.push(['region', rp.name, num(state.regions[rp.name], 0), '']); });
+      state.publishLog.forEach(function (r) { rows.push(['publish', r.date, r.platform, num(r.count, 0)]); });
+      state.specialists.forEach(function (sp) {
+        rows.push(['specialist', sp.name, sp.kpi + '=' + sp.current + '/' + sp.target + sp.unit, '']);
+      });
+      var csv = '\ufeff' + rows.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n');
+      var url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+      var a = document.createElement('a'); a.href = url;
+      a.download = 'gitwrapped-growth-kpi-' + new Date().toISOString().slice(0, 10) + '.csv';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      setHint('已导出 CSV（含 BOM，Excel 中文不乱码）。');
+    }
+
+    function copyText(text, okMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { setHint(okMsg); }, fallback);
+      } else { fallback(); }
+      function fallback() {
+        var ta = document.createElement('textarea'); ta.value = text;
+        ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); setHint(okMsg); }
+        catch (e) { setHint('复制失败，请手动选取文本。'); }
+        document.body.removeChild(ta);
+      }
+    }
+
+    document.getElementById('localBtn').addEventListener('click', loadLocal);
+    document.getElementById('sampleBtn').addEventListener('click', function () {
+      state = clone(SAMPLE); mode = 'sample'; render(); setHint('已恢复示例数据。');
+    });
+    document.getElementById('importBtn').addEventListener('click', function () {
+      var txt = document.getElementById('jsonInput').value.trim();
+      if (!txt) { setHint('请先粘贴 JSON 文本。'); return; }
+      var obj;
+      try { obj = JSON.parse(txt); }
+      catch (e) { setHint('JSON 解析失败：' + e.message); return; }
+      state = normalize(obj); mode = 'import'; render();
+      setHint('导入成功（本地计算，未上传）。');
+    });
+    document.getElementById('exportBtn').addEventListener('click', exportCSV);
+    document.getElementById('copyBtn').addEventListener('click', function () {
+      var txt = document.getElementById('jsonInput');
+      txt.value = JSON.stringify(SAMPLE, null, 2);
+      copyText(txt.value, '示例 JSON 已填入文本框并复制，改成真实值后点「导入 JSON」。');
+    });
+    var rt;
+    window.addEventListener('resize', function () {
+      clearTimeout(rt);
+      rt = setTimeout(function () { if (state) { drawFunnel(); drawWorld(); drawRegion(); drawRevenueGauge(); drawHeat(); } }, 120);
+    });
+
+    render();
+  })();
+  </script>
+</body>
+</html>

@@ -61,6 +61,15 @@
 | GW-2026-030-RPT | 零后端数据仪表盘 | RPT | ACTIVE | `dashboard.html` + `archive/ANALYTICS-30-dashboard.md` | 2026-11-28 | 账房·数据洞察 | 来源饼图/趋势/漏斗/KPI/CSV导出/URL导入 |
 | GW-2026-031-RPT | 变现组合设计 | RPT | ACTIVE | `archive/MONEY-31-monetization.md` | 2026-11-28 | 金库·变现策略 | 三方案+零后端付费设计+最快见钱路径 |
 | GW-2026-032-RPT | 六专员验收+CRO落地执行 | RPT | ACTIVE | `archive/EXEC-32-cro-ship.md` | 2026-11-28 | 创始人+AI | CRO改造端到端9/9PASS；修复2个真实bug；收入工具修复 |
+| GW-2026-033-RPT | 全球免真人流量洼地侦察 | RPT | ACTIVE | `archive/PLAT-33-platforms.md` | 2026-11-28 | 罗盘·分销侦察 | 14平台准入矩阵；绿灯dev.to/GitHub/Hashnode；红灯绕行；API端点+curl |
+| GW-2026-034-CMP | 全球软文弹药库（5篇成品） | CMP | ACTIVE | `archive/COPY-34-articles.md` | 2026-11-28 | 笔锋·软文弹药 | 5篇英文成品(910-1309词)含front matter/canonical/UTM/披露；技术对齐真实代码 |
+| GW-2026-035-CFG | 多平台自动发布器 | CFG | ACTIVE | `tools/publish.py` + `tools/publish_state.example.json` + `archive/AUTO-35-publish.md` | 2026-11-28 | 齿轮·发布工程 | devto/hashnode/wordpress；密钥环境变量；标题哈希幂等；429退避；dry-run已验证 |
+| GW-2026-037-RPT | 全球推广 KPI 作战仪表盘 | RPT | ACTIVE | `growth-dashboard.html` + `archive/KPI-37-growth.md` | 2026-11-28 | 账房·增长仪表盘 | 单文件747行；平台漏斗/全球地图/收入/KPI卡片/CSV导出；JS语法OK |
+| GW-2026-038-RPT | AI Agent 自主变现侦察 | RPT | ACTIVE | `archive/MONEY-38-agentbounty.md` | 2026-11-28 | 猎金·变现侦察 | 8平台矩阵；真机会The Colony/Frantic；陷阱BasedAgents负收益；1h选The Colony |
+| GW-2026-039-TASK | 创始人真人行动清单 | TASK | ACTIVE | `archive/ACTION-39-founder.md` | 2026-11-28 | 创始人 | 5把钥匙约5分钟解锁全自动；API Key=身份墙唯一无技术解 |
+| GW-2026-040-RPT | The Colony 零真人发布实战 | RPT | ACTIVE | `archive/REAL-40-colony.md` | 2026-11-28 | 创始人+AI | 真实注册+激活+发帖成功(HTTP201)；账号gitwrapped_agent；UTM引流帖已上线 |
+| GW-2026-041-CFG | The Colony 互动机器人 | CFG | ACTIVE | `tools/colony_bot.py` | 2026-11-28 | 创始人+AI | 读feed+投票+发帖+额度查询；密钥读.secrets；JWT每次换新；dry-run/status已验证 |
+| GW-2026-042-CFG | 文章弹药拆分器 | CFG | ACTIVE | `tools/split_articles.py` + `articles/` 5篇 | 2026-11-28 | 创始人+AI | 修复034合集与035发布器格式缺口；5篇全部通过publish.py dry-run |
 
 ---
 
@@ -76,5 +85,5 @@
 
 ## 当前流水号
 
-**下一个可用编号：`GW-2026-033`**
-（注：015=分发资产 · 016=免登录清单 · 017=UTM追踪 · 018=SEO基建 · 019=嵌入组件 · 020=限流提示 · 021=GitHub Pages上线 · 022=邮箱验证码工具 · 023=目录站探测 · 024=MIT开源 · 025=GitHub生态引流 · 026=竞品情报 · 027=转化漏斗 · 028=SEO矩阵 · 029=发布弹药 · 030=数据仪表盘 · 031=变现策略 · 032=CRO落地执行+收入工具修复）
+**下一个可用编号：`GW-2026-043`**
+（注：026=竞品情报 · 027=转化漏斗 · 028=SEO矩阵 · 029=发布弹药 · 030=数据仪表盘 · 031=变现策略 · 032=CRO落地执行 · 033=平台侦察 · 034=软文弹药 · 035=自动发布器 · 036=GitHub生态(进行中) · 037=增长仪表盘 · 038=Agent变现侦察 · 039=真人行动清单 · 040=The Colony实战 · 041=Colony互动机器人 · 042=文章拆分器）
