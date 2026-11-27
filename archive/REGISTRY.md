@@ -54,6 +54,13 @@
 | GW-2026-023-RPT | 目录站自动提交可行性探测 | RPT | ACTIVE | `archive/REP-023-dir-probe.md` | 2026-11-28 | AI | BetaList有官方Agent API，但需自有域名 |
 | GW-2026-024-CFG | 开源改造（MIT） | CFG | PUBLISHED | `LICENSE` + `README.md` | 2026-11-28 | 创始人+AI | MIT协议、badge、在线版引流、贡献引导 |
 | GW-2026-025-CMP | GitHub 生态引流 | CMP | PUBLISHED | `Fnhiq23/agi-engine-v2` + `agi-engine-v3` README | 2026-11-28 | AI | 两仓库 README 底部加 GitWrapped 引流区块 |
+| GW-2026-026-RPT | 竞品与机会侦察 | RPT | ACTIVE | `archive/INTEL-26-competitors.md` | 2026-11-28 | 猎鹰·竞争情报 | 15+竞品对比，$19买断竞品验证$5合理；年度窗口已开 |
+| GW-2026-027-RPT | 转化漏斗优化 | RPT | ACTIVE | `archive/CRO-27-funnel.md` | 2026-11-28 | 火种·转化优化 | 11条优化+诚信制方案+3组A/B；P0-1已落地 |
+| GW-2026-028-RPT | SEO 被动流量矩阵 | RPT | ACTIVE | `seo/` 6页 + `archive/SEO-28-matrix.md` + `sitemap.xml` | 2026-11-28 | 基石·SEO矩阵 | 6长尾落地页(4英1中1双语)，JSON-LD/XML校验通过 |
+| GW-2026-029-CMP | 发布弹药包（第2波） | CMP | ACTIVE | `archive/AMMO-29-kit.md` | 2026-11-28 | 信使·发布弹药 | 5推文+ShowHN+10质疑回复+5故事+10pitch+30天日历 |
+| GW-2026-030-RPT | 零后端数据仪表盘 | RPT | ACTIVE | `dashboard.html` + `archive/ANALYTICS-30-dashboard.md` | 2026-11-28 | 账房·数据洞察 | 来源饼图/趋势/漏斗/KPI/CSV导出/URL导入 |
+| GW-2026-031-RPT | 变现组合设计 | RPT | ACTIVE | `archive/MONEY-31-monetization.md` | 2026-11-28 | 金库·变现策略 | 三方案+零后端付费设计+最快见钱路径 |
+| GW-2026-032-RPT | 六专员验收+CRO落地执行 | RPT | ACTIVE | `archive/EXEC-32-cro-ship.md` | 2026-11-28 | 创始人+AI | CRO改造端到端9/9PASS；修复2个真实bug；收入工具修复 |
 
 ---
 
@@ -69,5 +76,5 @@
 
 ## 当前流水号
 
-**下一个可用编号：`GW-2026-026`**
-（注：015=分发资产 · 016=免登录清单 · 017=UTM追踪 · 018=SEO基建 · 019=嵌入组件 · 020=限流提示 · 021=GitHub Pages上线 · 022=邮箱验证码工具 · 023=目录站探测 · 024=MIT开源 · 025=GitHub生态引流）
+**下一个可用编号：`GW-2026-033`**
+（注：015=分发资产 · 016=免登录清单 · 017=UTM追踪 · 018=SEO基建 · 019=嵌入组件 · 020=限流提示 · 021=GitHub Pages上线 · 022=邮箱验证码工具 · 023=目录站探测 · 024=MIT开源 · 025=GitHub生态引流 · 026=竞品情报 · 027=转化漏斗 · 028=SEO矩阵 · 029=发布弹药 · 030=数据仪表盘 · 031=变现策略 · 032=CRO落地执行+收入工具修复）

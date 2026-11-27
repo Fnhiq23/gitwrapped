@@ -43,12 +43,25 @@ const THEMES = {
     c1: '#e5e7eb', c2: '#9ca3af', c3: '#ffffff',
     text: '#ffffff', dim: 'rgba(255,255,255,0.55)',
   },
+  // Supporter-only themes (unlocked after $5)
+  holo: {
+    bg: '#160a2e', bg2: '#062231',
+    c1: '#ff9ff3', c2: '#00e0ff', c3: '#7c5cff',
+    text: '#ffffff', dim: 'rgba(255,255,255,0.66)',
+  },
+  obsidian: {
+    bg: '#05060a', bg2: '#141824',
+    c1: '#c9a227', c2: '#e8d9a0', c3: '#7d8590',
+    text: '#f5f3ee', dim: 'rgba(245,243,238,0.55)',
+  },
 };
 
+const FREE_THEMES = ['aurora', 'cyber', 'sunset', 'mono'];
 let currentTheme = 'aurora';
 let unlocked = false;
 let lastStats = null;
 let lastUsername = '';
+let customSignature = '';
 
 // --- Traffic attribution: record UTM source in localStorage (no backend) ---
 try {
@@ -61,6 +74,17 @@ try {
     localStorage.setItem('gw_visits', String(n));
   }
 } catch (e) {}
+
+// --- Local funnel instrumentation (no backend, readable in dashboard export) ---
+function funnel(step) {
+  try {
+    const arr = JSON.parse(localStorage.getItem('gw_funnel') || '[]');
+    let source = '';
+    try { source = (JSON.parse(localStorage.getItem('gw_source') || '{}').source) || ''; } catch (e) {}
+    arr.push({ step, source, ts: Date.now() });
+    localStorage.setItem('gw_funnel', JSON.stringify(arr.slice(-200)));
+  } catch (e) {}
+}
 
 /* ---------- DOM ---------- */
 const $ = (id) => document.getElementById(id);
@@ -201,10 +225,14 @@ function roundRect(c, x, y, w, h, r) {
   c.closePath();
 }
 
-function drawCard(stats) {
+function drawCard(stats, targetCanvas, targetCtx, scale) {
   const t = THEMES[currentTheme];
-  const W = canvas.width, H = canvas.height;
-  const c = ctx;
+  const sc = scale || 1;
+  const c = targetCtx || ctx;
+  c.save();
+  c.scale(sc, sc);
+  // Logical coordinates stay 1080×1350 regardless of export scale.
+  const W = 1080, H = 1350;
 
   // Background
   const bg = c.createLinearGradient(0, 0, W, H);
@@ -263,10 +291,11 @@ function drawCard(stats) {
   c.font = '900 200px -apple-system, "Segoe UI", Roboto, sans-serif';
   c.fillText(String(stats.commits), 64, 500);
 
-  // Tagline
+  // Tagline (custom signature tagline takes priority when unlocked)
   c.fillStyle = t.text;
   c.font = '500 30px -apple-system, "Segoe UI", Roboto, sans-serif';
-  wrapText(c, stats.tagline, 72, 560, W - 144, 44, 3);
+  const tagline = (unlocked && stats.customTagline) ? stats.customTagline : stats.tagline;
+  wrapText(c, tagline, 72, 560, W - 144, 44, 3);
 
   // Stat cards (2x2)
   const cards = [
@@ -321,7 +350,10 @@ function drawCard(stats) {
 
   c.fillStyle = t.dim;
   c.font = '600 24px -apple-system, "Segoe UI", Roboto, sans-serif';
-  c.fillText('Made with GitWrapped', 72, H - 88);
+  const footerLeft = (unlocked && customSignature)
+    ? 'Curated by @' + customSignature.replace(/^@/, '')
+    : 'Made with GitWrapped';
+  c.fillText(footerLeft, 72, H - 88);
 
   c.textAlign = 'right';
   c.fillStyle = t.c2;
@@ -329,9 +361,9 @@ function drawCard(stats) {
   c.textAlign = 'left';
 
   if (!unlocked) {
-    // Watermark: diagonal repeated text across card
+    // Watermark: diagonal repeated text across card — clearly "unfinished" free version.
     c.save();
-    c.globalAlpha = 0.07;
+    c.globalAlpha = 0.13;
     c.fillStyle = '#ffffff';
     c.font = '700 34px -apple-system, "Segoe UI", Roboto, sans-serif';
     for (let y = 120; y < H; y += 150) {
@@ -339,8 +371,20 @@ function drawCard(stats) {
         c.fillText('GITWRAPPED · PREVIEW', x, y);
       }
     }
+    // Central diagonal band so the free card is unmistakably a preview.
+    c.translate(W / 2, H / 2);
+    c.rotate(-0.32);
+    c.globalAlpha = 0.16;
+    c.fillStyle = '#000000';
+    c.fillRect(-W, -46, W * 2, 92);
+    c.globalAlpha = 0.9;
+    c.fillStyle = '#ffffff';
+    c.font = '800 40px -apple-system, "Segoe UI", Roboto, sans-serif';
+    c.textAlign = 'center';
+    c.fillText('PREVIEW — UNLOCK CLEAN VERSION', 0, 14);
     c.restore();
   }
+  c.restore();
 }
 
 function hexA(hex, alpha) {
@@ -396,24 +440,37 @@ async function generate(username) {
     setStatus('Counting commits from the last ' + CONFIG.windowDays + ' days…');
 
     let commitData;
+    let rateLimited = false;
     try {
       commitData = await fetchCommitData(name, since);
     } catch (e) {
-      if (e.message === 'RATE_LIMIT') throw e;
-      commitData = { totalCount: 0, items: [] };
+      if (e.message === 'RATE_LIMIT') {
+        // Do NOT hard-fail: fall back to events so the user still gets a card.
+        rateLimited = true;
+        commitData = { totalCount: 0, items: [] };
+      } else {
+        commitData = { totalCount: 0, items: [] };
+      }
     }
 
-    if (commitData.totalCount === 0 && !events.length) {
-      setStatus('No public activity found for @' + name + ' in the last ' + CONFIG.windowDays + ' days.', 'error');
-      setLoading(false);
-      return;
-    }
-
+    // P0-1: never hard-kill the flow. Even a quiet account gets a playful card.
+    // Only truly unknown users (no events AND no commits AND 404 path) are caught earlier.
     const stats = computeStats(commitData, name);
-    // Fall back to events-based dates if search returned nothing
-    if (!stats.activeDays && events.length) {
-      const days = new Set(events.filter((e) => e.type === 'PushEvent').map((e) => e.created_at.slice(0, 10)));
-      stats.activeDays = days.size;
+    // Events fallback: derive active days + repo names when Search API gave nothing.
+    if (events.length) {
+      const pushEvents = events.filter((e) => e.type === 'PushEvent');
+      if (!stats.activeDays) {
+        const days = new Set(pushEvents.map((e) => e.created_at.slice(0, 10)));
+        stats.activeDays = days.size;
+      }
+      if (!stats.repoCount) {
+        const repos = new Set(pushEvents.map((e) => e.repo && e.repo.name).filter(Boolean));
+        stats.repoCount = repos.size;
+      }
+    }
+    if (rateLimited) {
+      stats.estimated = true;
+      stats.tagline = 'Rough sketch from public activity — full count when GitHub is less busy.';
     }
     lastStats = stats;
     lastUsername = name;
@@ -421,9 +478,14 @@ async function generate(username) {
     updateMiniStats(stats);
     drawCard(stats);
 
-    setStatus('Done! Your card is ready ↓');
+    setStatus(
+      stats.commits === 0
+        ? 'Quiet 90 days — here\'s your low-key card ↓'
+        : 'Done! Your card is ready ↓'
+    );
     resultEl.hidden = false;
     resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    funnel('generate-ok');
   } catch (err) {
     if (err.message === 'USER_NOT_FOUND') setStatus('User @' + name + ' not found on GitHub.', 'error');
     else if (err.message === 'RATE_LIMIT') setStatus('GitHub API rate limit reached (unauthenticated). Try again in a while or from another network.', 'error');
@@ -447,12 +509,31 @@ function updateMiniStats(s) {
   $('miniStreak').textContent = s.bestStreak + 'd';
 }
 
-function downloadCard() {
+function downloadCard(forceHideToast) {
   if (!lastStats) return;
+  let dataUrl;
+  if (unlocked) {
+    // 2× high-res export: redraw into an offscreen 2160×2700 canvas.
+    const hi = document.createElement('canvas');
+    hi.width = 2160; hi.height = 2700;
+    const hctx = hi.getContext('2d');
+    drawCard(lastStats, hi, hctx, 2);
+    dataUrl = hi.toDataURL('image/png');
+  } else {
+    dataUrl = canvas.toDataURL('image/png');
+  }
   const link = document.createElement('a');
-  link.download = `gitwrapped-${lastUsername}.png`;
-  link.href = canvas.toDataURL('image/png');
+  link.download = `gitwrapped-${lastUsername}${unlocked ? '-2x' : ''}.png`;
+  link.href = dataUrl;
   link.click();
+  funnel('download');
+
+  // Non-blocking upgrade hook on first free download.
+  if (!unlocked && !forceHideToast && !sessionStorage.getItem('gw_toast_seen')) {
+    try { sessionStorage.setItem('gw_toast_seen', '1'); } catch (e) {}
+    const toast = $('upgradeToast');
+    if (toast) toast.hidden = false;
+  }
 }
 
 function shareText() {
@@ -484,6 +565,7 @@ function fallbackCopy(text) {
 /* ---------- Events ---------- */
 form.addEventListener('submit', (e) => {
   e.preventDefault();
+  funnel('submit');
   generate(input.value);
 });
 
@@ -494,6 +576,20 @@ $('tryExample').addEventListener('click', () => {
 
 document.querySelectorAll('.theme-dot').forEach((dot) => {
   dot.addEventListener('click', () => {
+    if (dot.dataset.locked === '1' && !unlocked) {
+      // Supporter-only: nudge to the unlock box, don't switch theme.
+      dot.classList.remove('bump');
+      void dot.offsetWidth; // reflow to restart animation
+      dot.classList.add('bump');
+      const box = $('unlockBox');
+      if (box) {
+        box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        box.classList.add('highlight');
+        setTimeout(() => box.classList.remove('highlight'), 1600);
+      }
+      funnel('locked-theme-click');
+      return;
+    }
     document.querySelectorAll('.theme-dot').forEach((d) => d.classList.remove('active'));
     dot.classList.add('active');
     currentTheme = dot.dataset.theme;
@@ -501,7 +597,7 @@ document.querySelectorAll('.theme-dot').forEach((dot) => {
   });
 });
 
-$('downloadBtn').addEventListener('click', downloadCard);
+$('downloadBtn').addEventListener('click', () => downloadCard());
 $('shareBtn').addEventListener('click', shareText);
 
 // --- Unlock flow: zero-touch for the founder ---
@@ -519,12 +615,35 @@ $('unlockBtn').addEventListener('click', () => {
 function unlockCard() {
   unlocked = true;
   try { localStorage.setItem('gw_unlocked', '1'); } catch (e) {}
+  funnel('pay-confirm');
+
+  // Read custom signature and persist it.
+  const sigInput = $('signatureInput');
+  customSignature = sigInput ? sigInput.value.trim().slice(0, 24) : '';
+  try { localStorage.setItem('gw_signature', customSignature); } catch (e) {}
+  if (lastStats) lastStats.customTagline = '';
+
+  // Reveal supporter-only themes.
+  document.querySelectorAll('.theme-dot.theme-locked').forEach((d) => {
+    d.classList.remove('theme-locked');
+    d.classList.add('unlocked');
+    d.removeAttribute('data-locked');
+  });
+  const upsell = $('themeUpsell');
+  if (upsell) upsell.textContent = 'Supporter themes unlocked ✦';
+
   const el = $('codeStatus');
   if (el) {
     el.textContent = 'Unlocked! Watermark removed. Switching theme or regenerating keeps it off.';
     el.className = 'code-status ok';
   }
+  const toast = $('upgradeToast');
+  if (toast) toast.hidden = true;
   if (lastStats) drawCard(lastStats);
+
+  // Celebration overlay.
+  const overlay = $('thanksOverlay');
+  if (overlay) overlay.hidden = false;
 }
 
 if ($('confirmPaidBtn')) {
@@ -543,5 +662,72 @@ $('applyCodeBtn').addEventListener('click', () => {
   }
 });
 
-// Restore unlock state across reloads on this device.
-try { if (localStorage.getItem('gw_unlocked') === '1') unlocked = true; } catch (e) {}
+// --- Upgrade toast actions ---
+if ($('toastUpgrade')) {
+  $('toastUpgrade').addEventListener('click', () => {
+    const toast = $('upgradeToast');
+    if (toast) toast.hidden = true;
+    const box = $('unlockBox');
+    if (box) {
+      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      box.classList.add('highlight');
+      setTimeout(() => box.classList.remove('highlight'), 1600);
+    }
+    funnel('toast-upgrade');
+  });
+}
+if ($('toastDismiss')) {
+  $('toastDismiss').addEventListener('click', () => {
+    const toast = $('upgradeToast');
+    if (toast) toast.hidden = true;
+  });
+}
+
+// --- Post-payment overlay actions ---
+if ($('thanksDownload')) {
+  $('thanksDownload').addEventListener('click', () => {
+    const overlay = $('thanksOverlay');
+    if (overlay) overlay.hidden = true;
+    downloadCard(true); // 2× clean export
+  });
+}
+if ($('thanksClose')) {
+  $('thanksClose').addEventListener('click', () => {
+    const overlay = $('thanksOverlay');
+    if (overlay) overlay.hidden = true;
+  });
+}
+
+// --- Make another card ---
+if ($('makeAnotherBtn')) {
+  $('makeAnotherBtn').addEventListener('click', () => {
+    resultEl.hidden = true;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setTimeout(() => input.focus(), 300);
+  });
+}
+
+// --- Pay button funnel ---
+const unlockBtnEl = $('unlockBtn');
+if (unlockBtnEl) {
+  unlockBtnEl.addEventListener('click', () => funnel('pay-click'));
+}
+
+// --- Restore unlock state + signature across reloads on this device ---
+try {
+  if (localStorage.getItem('gw_unlocked') === '1') {
+    unlocked = true;
+    customSignature = localStorage.getItem('gw_signature') || '';
+    document.querySelectorAll('.theme-dot.theme-locked').forEach((d) => {
+      d.classList.remove('theme-locked');
+      d.classList.add('unlocked');
+      d.removeAttribute('data-locked');
+    });
+    const upsell = $('themeUpsell');
+    if (upsell) upsell.textContent = 'Supporter themes unlocked ✦';
+    const sigInput = $('signatureInput');
+    if (sigInput) sigInput.value = customSignature;
+  }
+} catch (e) {}
+
+funnel('view');

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spotify Wrapped for Developers - Your GitHub, One Shareable Card</title>
+<meta name="description" content="Looking for a Spotify Wrapped for developers? Turn your last 90 days of GitHub activity into a shareable 1080x1350 card. No login, no backend, free.">
+<meta name="theme-color" content="#080a12">
+<link rel="canonical" href="https://fnhiq23.github.io/gitwrapped/seo/spotify-wrapped-for-developers.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GitWrapped">
+<meta property="og:url" content="https://fnhiq23.github.io/gitwrapped/seo/spotify-wrapped-for-developers.html">
+<meta property="og:title" content="Spotify Wrapped for Developers - Your GitHub in One Card">
+<meta property="og:description" content="A developer version of Spotify Wrapped: your last 90 days of public GitHub activity as a shareable card, made in your browser.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "GitWrapped",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Web",
+      "url": "https://fnhiq23.github.io/gitwrapped/",
+      "description": "A Spotify Wrapped for developers: turn the last 90 days of public GitHub activity into a shareable 1080x1350 card, entirely in your browser.",
+      "inLanguage": "en",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is GitWrapped affiliated with Spotify?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. GitWrapped is an independent open source experiment that borrows the Wrapped format for developers. It has no relationship with Spotify."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What data appears on the developer Wrapped card?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The card shows public commit count, most active repository, active days and longest streak over the last 90 days, plus a colour theme."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to connect my GitHub account?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Enter a public username. The card is drawn locally from public API data, with no login, token or server."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{--bg:#080a12;--panel:rgba(255,255,255,.045);--bd:rgba(255,255,255,.1);--tx:#f2f4f8;--dim:#9aa3b2;--p:#7c5cff;--g:#00e0b8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(900px 500px at 50% -180px,rgba(124,92,255,.25),transparent 70%),radial-gradient(700px 420px at 85% 8%,rgba(0,224,184,.13),transparent 70%)}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header{padding:24px 0;border-bottom:1px solid var(--bd);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:17px;color:var(--tx);text-decoration:none}
+.brand b{background:linear-gradient(90deg,var(--p),var(--g));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav a{color:var(--dim);text-decoration:none;font-size:13px;margin-left:16px}
+nav a:hover{color:var(--g)}
+main{padding:52px 0 24px}
+.meta{font-size:12px;color:var(--dim);letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+h1{font-size:clamp(28px,5vw,43px);line-height:1.22;margin:0 0 18px;letter-spacing:-.02em}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--p),var(--g));-webkit-background-clip:text;background-clip:text;color:transparent}
+.dek{font-size:18px;color:var(--dim);margin:0 0 30px}
+.card{background:var(--panel);border:1px solid var(--bd);border-radius:18px;padding:24px 26px}
+p{margin:0 0 17px;color:#c9d1de}
+h2{font-size:21px;margin:34px 0 12px}
+.faq h3{font-size:15px;margin:20px 0 5px;color:var(--g)}
+.cta{display:inline-block;margin-top:12px;background:linear-gradient(90deg,var(--p),var(--g));color:#04060d;font-weight:800;text-decoration:none;padding:15px 28px;border-radius:12px;font-size:16px}
+.cta:hover{filter:brightness(1.12)}
+.sub{display:block;margin-top:14px;font-size:13px;color:var(--dim)}
+.sub a{color:var(--g)}
+footer{border-top:1px solid var(--bd);padding:24px 0 50px;color:var(--dim);font-size:13px}
+footer a{color:var(--g);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<div class="wrap">
+<header>
+<a class="brand" href="../index.html">Git<b>Wrapped</b></a>
+<nav aria-label="Main navigation"><a href="../index.html">Home</a><a href="../gallery.html">Gallery</a></nav>
+</header>
+<main>
+<div class="meta">GitWrapped / Developer Guide</div>
+<h1>The <em>Spotify Wrapped for developers</em> you can actually make</h1>
+<p class="dek">Same idea, different data: your last 90 days of code, on one card you will want to post.</p>
+<div class="card">
+<p>Spotify Wrapped works because the output is the channel: users post their own summary, and the brand gets distributed for free. A Spotify Wrapped for developers applies the same idea to code. Instead of listening habits, the card shows the last 90 days of public GitHub activity, and the person who shares it does all the distribution.</p>
+<p>What should a developer Wrapped contain? The numbers people actually argue about: total commits, the most active repository, active days, the longest streak, and how many repositories were touched. A 1080x1350 vertical format matters too, because it is sized for stories and social feeds rather than a desktop dashboard.</p>
+<p>Building one does not require a backend. GitHub's public REST API supplies the raw data, and Canvas in the browser draws the final PNG. Nothing is uploaded, no account is connected, and no database is involved. That is what makes a seasonal campaign cheap to run: the marginal cost of one more user is effectively zero.</p>
+<p>Timing is part of the trick. Wrapped trends at year end, but a 90-day window stays relevant all year, so the same card works for a quarterly review, a job application, or a team retro. Free cards carry a small watermark with the site URL, which closes the loop: every shared card brings the next developer back to the generator.</p>
+</div>
+<h2>Common questions</h2>
+<div class="faq">
+<h3>Is this official Spotify Wrapped?</h3>
+<p>No. GitWrapped is an independent project that only borrows the format; there is no affiliation with Spotify.</p>
+<h3>What does the card show?</h3>
+<p>Public commits, most active repository, active days and longest streak over 90 days, in one of four colour themes.</p>
+<h3>Will it read my private repositories?</h3>
+<p>No. Only public data is requested, and all of the drawing happens on your device.</p>
+</div>
+<a class="cta" href="https://fnhiq23.github.io/gitwrapped/">Make my developer Wrapped card</a>
+<span class="sub">Try the <a href="../index.html">live generator</a> or see what others shared in the <a href="../gallery.html">gallery</a>.</span>
+</main>
+<footer>GitWrapped is an independent, MIT-licensed project. Not affiliated with Spotify or GitHub. <a href="../index.html">Home</a> &middot; <a href="../gallery.html">Gallery</a></footer>
+</div>
+</body>
+</html>

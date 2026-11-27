@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GitWrapped - Founder Analytics Dashboard</title>
+  <meta name="theme-color" content="#080a12" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <style>
+    :root {
+      --bg: #080a12;
+      --panel: rgba(255, 255, 255, 0.045);
+      --panel-border: rgba(255, 255, 255, 0.1);
+      --text: #f2f4f8;
+      --dim: #9aa3b2;
+      --accent: #7c5cff;
+      --accent-2: #00e0b8;
+      --warn: #ffd166;
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    .bg-grid {
+      position: fixed; inset: 0; z-index: -2;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 70% 50% at 50% 0%, #000 40%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 70% 50% at 50% 0%, #000 40%, transparent 100%);
+    }
+    .bg-glow {
+      position: fixed; top: -240px; left: 50%; transform: translateX(-50%);
+      width: 1000px; height: 560px; z-index: -1; pointer-events: none;
+      background:
+        radial-gradient(ellipse at 35% 50%, rgba(124, 92, 255, 0.24), transparent 62%),
+        radial-gradient(ellipse at 70% 45%, rgba(0, 224, 184, 0.14), transparent 60%);
+      filter: blur(40px);
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px 64px; }
+    header.site-header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; padding: 26px 0 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 800; text-decoration: none; color: var(--text); }
+    .brand-mark {
+      width: 22px; height: 22px; border-radius: 7px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 22px rgba(124, 92, 255, 0.5);
+    }
+    .brand-accent { color: var(--accent-2); }
+    .back-link { color: var(--dim); text-decoration: none; font-size: 13px; font-weight: 700; }
+    .back-link:hover { color: var(--text); }
+    .hero { padding: 26px 0 8px; }
+    .badge {
+      display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.14em;
+      color: var(--accent-2); border: 1px solid rgba(0, 224, 184, 0.32);
+      background: rgba(0, 224, 184, 0.07); padding: 7px 13px; border-radius: 999px;
+    }
+    h1 { font-size: clamp(30px, 5vw, 48px); line-height: 1.12; margin: 18px 0 10px; letter-spacing: -0.02em; }
+    .grad { background: linear-gradient(90deg, var(--accent-2), var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero p { color: var(--dim); font-size: 14px; line-height: 1.7; margin: 0; max-width: 760px; }
+    .banner {
+      margin: 22px 0 4px; padding: 13px 16px; border-radius: 12px; font-size: 13px; line-height: 1.6;
+      background: rgba(124, 92, 255, 0.09); border: 1px solid rgba(124, 92, 255, 0.28); color: #d9d2ff;
+    }
+    .banner.shared { background: rgba(0, 224, 184, 0.08); border-color: rgba(0, 224, 184, 0.3); color: #bff5e8; }
+    .banner.bad { background: rgba(255, 107, 129, 0.09); border-color: rgba(255, 107, 129, 0.32); color: #ffc3cd; }
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 18px 0 26px; }
+    .kpi {
+      background: linear-gradient(160deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      border: 1px solid var(--panel-border); border-radius: var(--radius); padding: 18px 18px 16px;
+    }
+    .kpi .label { font-size: 11px; font-weight: 800; letter-spacing: 0.1em; color: var(--dim); text-transform: uppercase; }
+    .kpi .value { font-size: 34px; font-weight: 800; letter-spacing: -0.03em; margin: 8px 0 2px; }
+    .kpi .sub { font-size: 12px; color: var(--dim); }
+    .kpi .value.g2 { color: var(--accent-2); }
+    .kpi .value.g1 { color: #b9a6ff; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .panel {
+      background: var(--panel); border: 1px solid var(--panel-border); border-radius: var(--radius);
+      padding: 18px; min-width: 0;
+    }
+    .panel.wide { grid-column: 1 / -1; }
+    .panel h2 { font-size: 14px; margin: 0 0 4px; font-weight: 800; }
+    .panel .hint { font-size: 12px; color: var(--dim); margin: 0 0 12px; line-height: 1.5; }
+    canvas { display: block; width: 100%; }
+    .legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 12px; }
+    .legend span { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; color: var(--dim); }
+    .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid rgba(255,255,255,0.07); }
+    th { color: var(--dim); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; }
+    td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 8px; }
+    button {
+      font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; border-radius: 11px;
+      padding: 11px 16px; border: 1px solid var(--panel-border); color: var(--text);
+      background: rgba(255,255,255,0.05); transition: filter .18s, background .18s;
+    }
+    button:hover { filter: brightness(1.18); }
+    button.primary { border: 0; color: #08111a; background: linear-gradient(135deg, var(--accent-2), #00b8ff); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    input[type="text"] {
+      font: inherit; font-size: 13px; color: var(--text); background: rgba(0,0,0,0.28);
+      border: 1px solid var(--panel-border); border-radius: 11px; padding: 11px 13px; min-width: 260px; flex: 1;
+    }
+    input[type="text"]::placeholder { color: #6c7484; }
+    details.help { margin-top: 24px; background: var(--panel); border: 1px solid var(--panel-border); border-radius: var(--radius); padding: 16px 18px; }
+    details.help summary { cursor: pointer; font-weight: 800; font-size: 14px; }
+    details.help[open] summary { margin-bottom: 12px; }
+    .help ol, .help ul { color: var(--dim); font-size: 13px; line-height: 1.8; padding-left: 20px; margin: 8px 0; }
+    .help strong { color: var(--text); }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; color: #cfc6ff; }
+    pre {
+      background: rgba(0,0,0,0.38); border: 1px solid var(--panel-border); border-radius: 12px;
+      padding: 14px; overflow-x: auto; font-size: 12px; line-height: 1.6; color: #d7e9e4;
+    }
+    .foot { color: var(--dim); font-size: 12px; text-align: center; margin-top: 28px; }
+    @media (max-width: 760px) {
+      .kpis { grid-template-columns: 1fr 1fr; }
+      .grid { grid-template-columns: 1fr; }
+      input[type="text"] { min-width: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <header class="site-header">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Git<span class="brand-accent">Wrapped</span></span>
+      </a>
+      <a class="back-link" href="index.html">&larr; 返回产品页</a>
+    </header>
+
+    <section class="hero">
+      <span class="badge">FOUNDER ONLY · LOCAL · NO BACKEND</span>
+      <h1>赚钱数据，<span class="grad">一眼看清。</span></h1>
+      <p>
+        这个页面只读浏览器 localStorage，不联网、不上传、不需要后端。它把 UTM 来源、访问次数和解锁状态
+        画成图表，并可导出 CSV。所有金额均为<strong>估算</strong>，真实收入请以 PayPal 后台为准。
+      </p>
+    </section>
+
+    <div id="banner" class="banner" role="status"></div>
+
+    <section class="kpis" aria-label="关键数字">
+      <div class="kpi"><div class="label">总访问</div><div class="value" id="kpiVisits">0</div><div class="sub">带 UTM 的访问累计</div></div>
+      <div class="kpi"><div class="label">渠道来源</div><div class="value g1" id="kpiSources">0</div><div class="sub">去重后的来源数</div></div>
+      <div class="kpi"><div class="label">解锁次数</div><div class="value g2" id="kpiUnlocks">0</div><div class="sub">本机 / 导入数据</div></div>
+      <div class="kpi"><div class="label">估算收入</div><div class="value g2" id="kpiRevenue">$0</div><div class="sub">解锁数 x $5 · 估算值</div></div>
+    </section>
+
+    <section class="grid">
+      <div class="panel">
+        <h2>来源分布</h2>
+        <p class="hint">各渠道占带 UTM 访问的比例。</p>
+        <canvas id="pieChart" data-h="260" aria-label="来源分布饼图"></canvas>
+        <div class="legend" id="pieLegend"></div>
+      </div>
+
+      <div class="panel">
+        <h2>转化漏斗</h2>
+        <p class="hint">访问 &rarr; 生成卡片 &rarr; 解锁 / 付款。宽度相对访问数。</p>
+        <canvas id="funnelChart" data-h="260" aria-label="解锁付费转化漏斗"></canvas>
+      </div>
+
+      <div class="panel wide">
+        <h2>访问次数趋势</h2>
+        <p class="hint" id="trendHint">按天聚合带时间戳的访问事件。</p>
+        <canvas id="trendChart" data-h="230" aria-label="访问次数趋势图"></canvas>
+      </div>
+
+      <div class="panel wide">
+        <h2>渠道明细</h2>
+        <p class="hint">与饼图同源，便于复制到表格。</p>
+        <table>
+          <thead><tr><th>来源 (utm_source)</th><th class="num">访问</th><th class="num">占比</th></tr></thead>
+          <tbody id="sourceTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="actions">
+      <button type="button" id="exportBtn" class="primary">导出 CSV</button>
+      <button type="button" id="linkBtn">生成分享链接</button>
+      <button type="button" id="reloadBtn">重新读取本机数据</button>
+      <button type="button" id="saveBtn" hidden>把分享数据存入本机</button>
+      <input type="text" id="linkInput" placeholder="粘贴 dashboard.html#data=... 或完整链接后点载入" aria-label="分享链接" />
+      <button type="button" id="importBtn">载入分享数据</button>
+    </section>
+    <p class="hint" id="actionHint" style="font-size:12px;color:var(--dim);margin:4px 0 0;"></p>
+
+    <details class="help">
+      <summary>如何把数据带到这里（务必看一眼）</summary>
+      <ol>
+        <li><strong>最省事：</strong>把本文件随站点一起部署，打开 <code>https://fnhiq23.github.io/gitwrapped/dashboard.html</code>。
+          同源下它与产品页共用 localStorage，直接就能读到真实数据。</li>
+        <li><strong>本地 file:// 打开：</strong>浏览器按"源"隔离存储，本地文件和线上站点<strong>不是同一个 localStorage</strong>，读不到线上数据。
+          此时需要下面的分享链接办法。</li>
+        <li><strong>URL 分享办法：</strong>在线上产品页打开控制台，执行下面这段代码，把输出的链接存到备忘录或发给自己；
+          在任意设备打开该链接即可载入数据（数据编码在 URL 的 <code>#data=</code> 片段里，不经过任何服务器，URL 片段不会发送到服务器）。</li>
+      </ol>
+      <pre>var d = {
+  v: 1,
+  visits: +localStorage.gw_visits || 0,
+  unlocked: localStorage.gw_unlocked === '1' ? 1 : 0,
+  rec: JSON.parse(localStorage.gw_source || 'null')
+};
+var s = btoa(unescape(encodeURIComponent(JSON.stringify(d))))
+  .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+copy('dashboard.html#data=' + s);</pre>
+      <ul>
+        <li>只有带 <code>?utm_source=...</code>（或 <code>?ref=...</code>）的链接才会写入来源；直访不记，读时显示 <code>direct</code>。</li>
+        <li><code>gw_unlocked</code> 只表示<strong>这台设备</strong>已解锁，最多算 1 次；真实付款笔数请看 PayPal 后台。$5 是估算单价。</li>
+        <li>清浏览器数据、换浏览器、无痕模式都会丢失记录；没有后端就无法跨设备自动汇总，这是零后端架构的固有代价。</li>
+        <li>产品只存来源字符串和时间戳，不存任何 GitHub 数据，和"零存储"定位不冲突。</li>
+        <li>零后端下做真实 A/B 测试的具体办法见 <code>archive/ANALYTICS-30-dashboard.md</code>。</li>
+      </ul>
+    </details>
+
+    <div class="foot">GitWrapped · Built with zero servers. Data stays in your browser.</div>
+  </div>
+
+  <script>
+  'use strict';
+  (function () {
+    var COLORS = ['#7c5cff', '#00e0b8', '#ff2e97', '#ffd166', '#00d9f5', '#9aa3b2', '#ff8a00', '#7b2fff'];
+    var KEY_SOURCE = 'gw_source';
+    var KEY_VISITS = 'gw_visits';
+    var KEY_UNLOCKED = 'gw_unlocked';
+    var KEY_EVENTS = 'gw_events';
+    var state = null;
+    var mode = 'local';
+
+    function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+    function lsSet(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+    function parseJ(s, fb) { if (!s) return fb; try { return JSON.parse(s); } catch (e) { return fb; } }
+
+    function b64enc(str) {
+      return btoa(unescape(encodeURIComponent(str)))
+        .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+    function b64dec(s) {
+      s = String(s).replace(/-/g, '+').replace(/_/g, '/');
+      while (s.length % 4) { s += '='; }
+      return decodeURIComponent(escape(atob(s)));
+    }
+    function toRow(e) {
+      if (Array.isArray(e)) return e;
+      return [e.type || 'event', e.source || '', e.at || 0, e.variant || ''];
+    }
+
+    // Accepts: {visits, unlocked, rec:{source,at}, src:[[source,at,variant]], ev:[[type,source,at,variant]]}
+    function normalize(raw) {
+      raw = raw || {};
+      var visits = Math.max(0, parseInt(raw.visits, 10) || 0);
+      var unlocks = Math.max(0, parseInt(raw.unlocked, 10) || 0);
+      var sources = {};
+      var events = [];
+      var srcRows = (Array.isArray(raw.src) ? raw.src : []).map(toRow);
+      var evRows = (Array.isArray(raw.ev) ? raw.ev : []).map(toRow);
+
+      srcRows.forEach(function (r) {
+        var name = String(r[0] || 'direct').slice(0, 40) || 'direct';
+        sources[name] = (sources[name] || 0) + 1;
+        events.push({ type: 'visit', source: name, at: Number(r[1]) || 0, variant: String(r[2] || '') });
+      });
+      evRows.forEach(function (r) {
+        events.push({
+          type: String(r[0] || 'event'), source: String(r[1] || '').slice(0, 40),
+          at: Number(r[2]) || 0, variant: String(r[3] || '')
+        });
+      });
+      if (!srcRows.length) {
+        var rec = raw.rec;
+        var nm = rec && rec.source ? String(rec.source).slice(0, 40) : 'direct';
+        sources[nm] = visits;
+      }
+      if (!Object.keys(sources).length) { sources.direct = visits; }
+      if (!unlocks) {
+        unlocks = evRows.filter(function (r) { return r[0] === 'unlock'; }).length;
+      }
+      var generatedKnown = evRows.some(function (r) { return r[0] === 'generate'; });
+      var generated = evRows.filter(function (r) { return r[0] === 'generate'; }).length;
+      var hasTimedVisits = events.some(function (e) { return e.type === 'visit' && e.at; });
+      return {
+        visits: visits, unlocks: unlocks, sources: sources, events: events,
+        generated: generated, generatedKnown: generatedKnown, hasTimedVisits: hasTimedVisits
+      };
+    }
+
+    function readLocal() {
+      var rec = parseJ(lsGet(KEY_SOURCE), null);
+      var visits = parseInt(lsGet(KEY_VISITS) || '0', 10) || 0;
+      var unlocked = lsGet(KEY_UNLOCKED) === '1' ? 1 : 0;
+      var ev = parseJ(lsGet(KEY_EVENTS), []);
+      if (!Array.isArray(ev)) { ev = []; }
+      var rows = ev.map(toRow);
+      return normalize({
+        visits: visits, unlocked: unlocked, rec: rec,
+        src: rows.filter(function (r) { return r[0] === 'visit'; }),
+        ev: rows.filter(function (r) { return r[0] !== 'visit'; })
+      });
+    }
+
+    function fromHash() {
+      var h = location.hash || '';
+      if (h.indexOf('#data=') !== 0) { return null; }
+      try { return JSON.parse(b64dec(h.slice(6))); } catch (e) { return null; }
+    }
+
+    function setBanner(text, cls) {
+      var el = document.getElementById('banner');
+      el.textContent = text;
+      el.className = 'banner' + (cls ? ' ' + cls : '');
+    }
+
+    function setup(id) {
+      var c = document.getElementById(id);
+      var dpr = window.devicePixelRatio || 1;
+      var w = Math.max(280, Math.round(c.getBoundingClientRect().width));
+      var h = parseInt(c.getAttribute('data-h'), 10) || 240;
+      c.width = Math.round(w * dpr);
+      c.height = Math.round(h * dpr);
+      c.style.height = h + 'px';
+      var ctx = c.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      return { c: ctx, w: w, h: h };
+    }
+
+    function roundRect(c, x, y, w, h, r) {
+      r = Math.min(r, w / 2, h / 2);
+      c.beginPath();
+      c.moveTo(x + r, y);
+      c.arcTo(x + w, y, x + w, y + h, r);
+      c.arcTo(x + w, y + h, x, y + h, r);
+      c.arcTo(x, y + h, x, y, r);
+      c.arcTo(x, y, x + w, y, r);
+      c.closePath();
+    }
+
+    function drawPie() {
+      var s = setup('pieChart'), c = s.c;
+      var cx = s.w / 2, cy = s.h / 2;
+      var R = Math.min(cx, cy) - 12, r = R * 0.58;
+      var entries = Object.keys(state.sources)
+        .map(function (k) { return { k: k, v: state.sources[k] }; })
+        .sort(function (a, b) { return b.v - a.v; });
+      var total = entries.reduce(function (t, e) { return t + e.v; }, 0) || 1;
+      var start = -Math.PI / 2;
+      entries.forEach(function (e, i) {
+        var ang = (e.v / total) * Math.PI * 2;
+        c.beginPath();
+        c.moveTo(cx, cy);
+        c.arc(cx, cy, R, start, start + ang);
+        c.closePath();
+        c.fillStyle = COLORS[i % COLORS.length];
+        c.fill();
+        start += ang;
+      });
+      c.beginPath(); c.arc(cx, cy, r, 0, Math.PI * 2);
+      c.fillStyle = '#0d1020'; c.fill();
+      c.textAlign = 'center';
+      c.fillStyle = '#f2f4f8'; c.font = '800 30px sans-serif';
+      c.fillText(String(total), cx, cy + 3);
+      c.fillStyle = '#9aa3b2'; c.font = '700 11px sans-serif';
+      c.fillText('TOTAL VISITS', cx, cy + 23);
+
+      var leg = document.getElementById('pieLegend');
+      leg.innerHTML = '';
+      entries.forEach(function (e, i) {
+        var sp = document.createElement('span');
+        var dot = document.createElement('i');
+        dot.className = 'dot';
+        dot.style.background = COLORS[i % COLORS.length];
+        sp.appendChild(dot);
+        sp.appendChild(document.createTextNode(e.k + '  ' + Math.round(e.v / total * 100) + '%'));
+        leg.appendChild(sp);
+      });
+    }
+
+    function drawFunnel() {
+      var s = setup('funnelChart'), c = s.c;
+      var v = state.visits;
+      var stages = [
+        { label: '1  访问落地页', value: v, color: '#7c5cff' },
+        { label: '2  生成卡片', value: state.generatedKnown ? state.generated : null, color: '#00d9f5' },
+        { label: '3  解锁 / 付款', value: state.unlocks, color: '#00e0b8' }
+      ];
+      var base = Math.max(v, 1);
+      var x = 12, y0 = 18, rowH = 72, barW = s.w - 24, barH = 34;
+      stages.forEach(function (st, i) {
+        var y = y0 + i * rowH;
+        c.textAlign = 'left';
+        c.fillStyle = '#f2f4f8'; c.font = '700 13px sans-serif';
+        c.fillText(st.label, x, y + 13);
+        c.textAlign = 'right';
+        c.fillStyle = '#9aa3b2'; c.font = '600 12px sans-serif';
+        var rate = st.value === null ? '' : '  ' + Math.round(st.value / base * 100) + '%';
+        c.fillText((st.value === null ? '未记录' : st.value + rate), x + barW, y + 13);
+        c.textAlign = 'left';
+        if (st.value === null) {
+          c.setLineDash([5, 5]);
+          c.strokeStyle = 'rgba(255,255,255,0.16)';
+          roundRect(c, x, y + 23, barW, barH, 9); c.stroke();
+          c.setLineDash([]);
+          c.fillStyle = '#6c7484'; c.font = '500 11px sans-serif';
+          c.fillText('需要 gw_events 事件日志才能统计', x + 10, y + 45);
+        } else {
+          var w = Math.max(6, (st.value / base) * barW);
+          var g = c.createLinearGradient(x, y + 23, x + w, y + 23);
+          g.addColorStop(0, st.color);
+          g.addColorStop(1, 'rgba(255,255,255,0.16)');
+          c.fillStyle = g;
+          roundRect(c, x, y + 23, w, barH, 9); c.fill();
+        }
+      });
+    }
+
+    function drawTrend() {
+      var s = setup('trendChart'), c = s.c;
+      var buckets = {};
+      state.events.forEach(function (e) {
+        if (e.type !== 'visit' || !e.at) { return; }
+        var day = new Date(e.at).toISOString().slice(0, 10);
+        buckets[day] = (buckets[day] || 0) + 1;
+      });
+      var keys = Object.keys(buckets).sort();
+      var series = keys.length
+        ? keys.map(function (k) { return { label: k, v: buckets[k] }; })
+        : [{ label: '全部访问（无逐日时间戳）', v: state.visits }];
+      document.getElementById('trendHint').textContent = keys.length
+        ? '按天聚合带时间戳的访问事件，共 ' + keys.length + ' 天。'
+        : '当前只有累计值 gw_visits，无法还原逐日趋势；如需真实趋势，请记录 gw_events 事件日志。';
+
+      var pad = { l: 40, r: 14, t: 16, b: 40 };
+      var pw = s.w - pad.l - pad.r, ph = s.h - pad.t - pad.b;
+      var maxV = Math.max.apply(null, series.map(function (b) { return b.v; }).concat([1]));
+      c.font = '600 10px sans-serif';
+      for (var i = 0; i <= 4; i++) {
+        var y = pad.t + ph * (i / 4);
+        c.strokeStyle = 'rgba(255,255,255,0.07)';
+        c.beginPath(); c.moveTo(pad.l, y); c.lineTo(s.w - pad.r, y); c.stroke();
+        c.fillStyle = '#6c7484'; c.textAlign = 'right';
+        c.fillText(String(Math.round(maxV * (1 - i / 4))), pad.l - 8, y + 3);
+      }
+      var slot = pw / series.length;
+      var bw = Math.max(6, Math.min(46, slot - (series.length > 16 ? 2 : 10)));
+      var step = Math.max(1, Math.ceil(series.length / 6));
+      series.forEach(function (b, i) {
+        var x = pad.l + i * slot + (slot - bw) / 2;
+        var bh = (b.v / maxV) * ph;
+        var g = c.createLinearGradient(0, pad.t + ph - bh, 0, pad.t + ph);
+        g.addColorStop(0, '#00e0b8'); g.addColorStop(1, 'rgba(124,92,255,0.35)');
+        c.fillStyle = g;
+        roundRect(c, x, pad.t + ph - bh, bw, bh, 5); c.fill();
+        if (series.length <= 6 || i % step === 0 || i === series.length - 1) {
+          c.fillStyle = '#9aa3b2'; c.font = '600 10px sans-serif';
+          c.textAlign = 'center';
+          c.fillText(b.label.length > 10 ? b.label.slice(5) : b.label, x + bw / 2, s.h - 14);
+        }
+      });
+      c.textAlign = 'left';
+      c.fillStyle = '#6c7484';
+      c.fillText('visits', pad.l, pad.t - 4);
+    }
+
+    function renderTable() {
+      var tb = document.getElementById('sourceTable');
+      tb.innerHTML = '';
+      var total = state.visits || 1;
+      Object.keys(state.sources)
+        .sort(function (a, b) { return state.sources[b] - state.sources[a]; })
+        .forEach(function (k) {
+          var tr = document.createElement('tr');
+          var td1 = document.createElement('td'); td1.textContent = k;
+          var td2 = document.createElement('td'); td2.className = 'num'; td2.textContent = state.sources[k];
+          var td3 = document.createElement('td'); td3.className = 'num';
+          td3.textContent = Math.round(state.sources[k] / total * 100) + '%';
+          tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3);
+          tb.appendChild(tr);
+        });
+    }
+
+    function render() {
+      document.getElementById('kpiVisits').textContent = state.visits;
+      document.getElementById('kpiSources').textContent = Object.keys(state.sources).length;
+      document.getElementById('kpiUnlocks').textContent = state.unlocks;
+      document.getElementById('kpiRevenue').textContent = '$' + (state.unlocks * 5);
+      drawPie(); drawFunnel(); drawTrend(); renderTable();
+      document.getElementById('saveBtn').hidden = mode !== 'shared';
+      if (mode === 'shared') {
+        setBanner('已载入分享链接中的数据（URL 片段解码），本机 localStorage 未被修改。可点"把分享数据存入本机"覆盖本机记录。', 'shared');
+      } else {
+        setBanner('数据来源：当前页面的 localStorage（同源即与产品页共享）。只读展示，不上传、不修改。', '');
+      }
+    }
+
+    function loadLocal() {
+      state = readLocal(); mode = 'local'; render();
+      setHint('已重新读取本机数据。');
+    }
+    function setHint(t) { document.getElementById('actionHint').textContent = t; }
+
+    function payload() {
+      var src = state.events.filter(function (e) { return e.type === 'visit'; })
+        .map(function (e) { return [e.source, e.at, e.variant]; });
+      var ev = state.events.filter(function (e) { return e.type !== 'visit'; })
+        .map(function (e) { return [e.type, e.source, e.at, e.variant]; });
+      var top = Object.keys(state.sources)
+        .sort(function (a, b) { return state.sources[b] - state.sources[a]; })[0] || 'direct';
+      return { v: 1, visits: state.visits, unlocked: state.unlocks,
+        rec: { source: top, at: Date.now() }, src: src, ev: ev };
+    }
+
+    function csvCell(v) {
+      var s = String(v === null || v === undefined ? '' : v);
+      return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+    }
+    function exportCSV() {
+      var rows = [['section', 'label', 'value', 'at']];
+      rows.push(['kpi', 'total_visits', state.visits, '']);
+      rows.push(['kpi', 'unlocks', state.unlocks, '']);
+      rows.push(['kpi', 'estimated_revenue_usd', state.unlocks * 5, '']);
+      Object.keys(state.sources).sort().forEach(function (k) {
+        rows.push(['source', k, state.sources[k], '']);
+      });
+      state.events.forEach(function (e) {
+        rows.push(['event', e.type, e.source, e.at ? new Date(e.at).toISOString() : '']);
+      });
+      var csv = '\ufeff' + rows.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n');
+      var url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'gitwrapped-analytics-' + new Date().toISOString().slice(0, 10) + '.csv';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      setHint('已导出 CSV（含 BOM，Excel 打开中文不乱码）。');
+    }
+
+    function copyText(text, okMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { setHint(okMsg); }, fallback);
+      } else { fallback(); }
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); setHint(okMsg); } catch (e) { setHint('复制失败，请手动复制输入框里的链接。'); }
+        document.body.removeChild(ta);
+      }
+    }
+
+    function makeLink() {
+      var base = location.href.split('#')[0].replace(/dashboard\.html$/, '');
+      var url = base + 'dashboard.html#data=' + b64enc(JSON.stringify(payload()));
+      document.getElementById('linkInput').value = url;
+      copyText(url, '分享链接已生成并复制；数据编码在 URL 片段中，不经过服务器。');
+    }
+
+    function importLink() {
+      var v = document.getElementById('linkInput').value.trim();
+      if (!v) { setHint('请先粘贴分享链接。'); return; }
+      var hash = v.indexOf('#data=') >= 0 ? v.slice(v.indexOf('#data=')) : (v.indexOf('#data=') === 0 ? v : '');
+      if (!hash) { hash = '#data=' + v; }
+      var obj;
+      try { obj = JSON.parse(b64dec(hash.slice(6))); }
+      catch (e) { setHint('链接无法解析，请检查是否完整复制了 #data= 后面的内容。'); return; }
+      state = normalize(obj); mode = 'shared'; render();
+      setHint('导入成功。点"把分享数据存入本机"可将其写入当前浏览器。');
+    }
+
+    function saveShared() {
+      if (mode !== 'shared') { return; }
+      if (!window.confirm('将用分享数据覆盖当前浏览器的 gw_source / gw_visits / gw_unlocked / gw_events，确定吗？')) { return; }
+      var top = Object.keys(state.sources).sort(function (a, b) { return state.sources[b] - state.sources[a]; })[0] || 'direct';
+      lsSet(KEY_SOURCE, JSON.stringify({ source: top, at: Date.now() }));
+      lsSet(KEY_VISITS, String(state.visits));
+      lsSet(KEY_UNLOCKED, state.unlocks > 0 ? '1' : '0');
+      var rows = state.events.map(function (e) { return { type: e.type, source: e.source, at: e.at, variant: e.variant }; });
+      if (rows.length) { lsSet(KEY_EVENTS, JSON.stringify(rows)); }
+      loadLocal();
+    }
+
+    document.getElementById('exportBtn').addEventListener('click', exportCSV);
+    document.getElementById('linkBtn').addEventListener('click', makeLink);
+    document.getElementById('reloadBtn').addEventListener('click', loadLocal);
+    document.getElementById('importBtn').addEventListener('click', importLink);
+    document.getElementById('saveBtn').addEventListener('click', saveShared);
+    document.getElementById('linkInput').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { importLink(); }
+    });
+
+    var shared = fromHash();
+    if (shared) {
+      try {
+        state = normalize(shared); mode = 'shared'; render();
+      } catch (e) { loadLocal(); setHint('分享数据格式异常，已回退到本机数据。'); }
+    } else {
+      loadLocal();
+      if (location.hash.indexOf('#data=') === 0) {
+        setBanner('URL 中的 #data= 无法解码，当前显示本机数据。', 'bad');
+      }
+    }
+    window.addEventListener('resize', function () { if (state) { drawPie(); drawFunnel(); drawTrend(); } });
+  })();
+  </script>
+</body>
+</html>

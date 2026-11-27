@@ -267,6 +267,26 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
 .theme-cyber { background: linear-gradient(135deg, #ff2e97, #7b2fff); }
 .theme-sunset { background: linear-gradient(135deg, #ff8a00, #ff2e63); }
 .theme-mono { background: linear-gradient(135deg, #e5e7eb, #6b7280); }
+.theme-holo { background: linear-gradient(135deg, #ff9ff3, #7b2fff, #00d9f5, #00f5a0); background-size: 300% 300%; animation: holoShift 4s ease infinite; }
+.theme-obsidian { background: linear-gradient(135deg, #2b1b3d, #0a0a0f); border-color: rgba(255,255,255,0.25); }
+@keyframes holoShift { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+
+.theme-dot.theme-locked { position: relative; cursor: pointer; filter: saturate(0.55); }
+.theme-dot.theme-locked .lock-mark {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-size: 11px; filter: none;
+}
+[hidden] { display: none !important; }
+
+.theme-dot.theme-locked.unlocked { filter: none; }
+.theme-dot.theme-locked.unlocked .lock-mark { display: none; }
+.theme-dot.bump { animation: bump 0.45s ease; }
+@keyframes bump { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.theme-upsell {
+  font-size: 11px; color: var(--text-dim); margin-left: 4px;
+  align-self: center;
+}
+.unlock-box.highlight { box-shadow: 0 0 0 2px var(--accent-2), 0 0 28px rgba(0,213,255,0.25); }
 
 .status {
   min-height: 22px;
@@ -363,6 +383,50 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
 .code-fallback summary::-webkit-details-marker { display: none; }
 .code-fallback summary:hover { color: var(--accent-2); }
 .code-fallback[open] summary { margin-bottom: 8px; }
+
+/* --- Creator suite: perks + signature --- */
+.perk-list { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 6px; }
+.perk-list li { font-size: 12px; color: var(--text); opacity: 0.9; }
+.signature-row { margin: 0 0 14px; display: grid; gap: 6px; }
+.signature-row label { font-size: 12px; color: var(--text-dim); font-weight: 700; }
+.signature-row .sig-optional { font-weight: 400; opacity: 0.7; }
+.signature-row input { padding: 10px 14px; font-size: 13px; }
+
+/* --- Non-blocking upgrade toast --- */
+.upgrade-toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+  z-index: 60; max-width: 440px; width: calc(100% - 32px);
+  background: linear-gradient(160deg, #16203a, #0d1424);
+  border: 1px solid rgba(0,213,255,0.35);
+  border-radius: 14px; padding: 16px 18px;
+  box-shadow: 0 18px 50px rgba(0,0,0,0.55);
+  animation: toastIn 0.3s ease;
+}
+@keyframes toastIn { from { opacity: 0; transform: translate(-50%, 16px); } to { opacity: 1; transform: translate(-50%, 0); } }
+.toast-body { display: grid; gap: 6px; }
+.toast-body strong { font-size: 14px; }
+.toast-body span { font-size: 12px; color: var(--text-dim); }
+.toast-actions { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+
+/* --- Post-payment celebration overlay --- */
+.thanks-overlay {
+  position: fixed; inset: 0; z-index: 80;
+  background: rgba(4,7,14,0.82); backdrop-filter: blur(6px);
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+  animation: fadeIn 0.25s ease;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.thanks-card {
+  width: 100%; max-width: 420px; text-align: center;
+  background: linear-gradient(160deg, #121a30, #0a0e18);
+  border: 1px solid rgba(124,92,255,0.4);
+  border-radius: 18px; padding: 30px 26px;
+  box-shadow: 0 24px 70px rgba(0,0,0,0.6);
+}
+.thanks-badge { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 2px;
+  color: #7c5cff; border: 1px solid rgba(124,92,255,0.5); border-radius: 999px; padding: 5px 14px; margin-bottom: 16px; }
+.thanks-card h2 { margin: 0 0 10px; font-size: 26px; }
+.thanks-card p { color: var(--text-dim); font-size: 13px; line-height: 1.6; margin: 0 0 20px; }
 
 .site-footer {
   max-width: 1080px;
