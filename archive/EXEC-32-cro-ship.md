@@ -75,7 +75,18 @@
 
 ---
 
-## 5. 下一步（搞到钱）
+## 5. 部署状态（已上线）
+
+- 本地提交：`aef5a96`（21 文件 / 3380 行）。
+- 推送：`a4930fc..aef5a96 main -> main` 成功。
+- 远端 HEAD 经 API 验证为 `aef5a962`；Pages 状态 `built`。
+- 远端 `index.html` 经 API 读取，6 项新功能全部存在（READY IN 30 SECONDS / perk-list / signatureInput / thanksOverlay / theme-holo / makeAnotherBtn）。
+- 线上地址：https://fnhiq23.github.io/gitwrapped/
+- 注：沙箱内 `fnhiq23.github.io` 被解析到腾讯云 CDN 节点，网络超时无法直连验证；GitHub API 与文件内容验证均正常，用户本地浏览器访问不受影响。
+
+---
+
+## 6. 下一步（搞到钱）
 
 1. **今天**：按金库方案，私信 10 个认识的开发者，每人 $5 验证去水印流程，回赠署名定制卡。
 2. **今天**：按猎鹰方案，把「零权限」做成对比图，发 r/cscareerquestions 求职向帖子（daily.dev 调研 GitHub 信号 38% > LinkedIn 14%，$5 低于报销门槛）。
