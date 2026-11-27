@@ -1,8 +1,14 @@
 # GitWrapped
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT) · [![Live Demo](https://img.shields.io/badge/Demo-Live-brightgreen.svg)](https://fnhiq23.github.io/gitwrapped/) · ![Zero Backend](https://img.shields.io/badge/backend-none-blue.svg)
+
 **把你的 GitHub 最近 90 天，变成一张可晒的 Wrapped 卡片。** 像 Spotify Wrapped，但是给开发者。
 
 输入用户名 → 前端直连 GitHub 公开 API → 浏览器本地生成一张 1080×1350 竖版卡片 → 下载 PNG。没有登录，没有后端，没有数据库。
+
+> 🌐 **在线一键生成**：[fnhiq23.github.io/gitwrapped](https://fnhiq23.github.io/gitwrapped/)
+>
+> 📜 **开源协议**：[MIT](LICENSE) — 自由使用、修改、商用，只需保留版权声明。想自部署或二次开发，往下看。
 
 ---
 
@@ -143,6 +149,18 @@ const CONFIG = {
 3. **找 10 个中小 V / 技术博主定向送"无水印定制版"。** 成本为零，换一条真实转发。给对方一张专属卡片，附上"想给你的粉丝也做一张吗"的落地页链接。
 4. **Product Hunt + Indie Hackers + X 三连发（文案见 LAUNCH.md）。** PH 冲首日榜，IH 讲零成本创业故事建立信任，X thread 做传播。三处都指向同一个落地页。
 5. **做一个"公开画廊"页。** 把用户主动分享的卡片（带水印版）集中展示，新用户一眼看到"别人都晒了什么"，降低第一个人的心理门槛，也制造社交证明。纯静态，零成本。
+
+---
+
+## 开源与贡献
+
+本项目以 **MIT 协议**开源（见 [LICENSE](LICENSE)）。你可以自由地 fork、修改、自部署，甚至用于商业用途——唯一要求是保留版权声明。
+
+- **想自部署？** 见 [DEPLOY.md](DEPLOY.md)，任意静态托管（GitHub Pages / Cloudflare / Vercel）都能免费跑起来。
+- **想加功能？** 欢迎提 Issue 或 PR。适合贡献的方向：更多主题配色、更多统计维度、多语言文案、无障碍优化。
+- **想支持项目？** 给个 ⭐ Star 就是最好的支持；也可以在 [在线版](https://fnhiq23.github.io/gitwrapped/) 生成卡片时选择去水印支持。
+
+> 代码是开放的，但流量入口只有一个：**在线版**。卡片水印和分享链接都指向它——这也是这个零预算项目能分发全球的原因。
 
 ---
 

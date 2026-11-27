@@ -51,6 +51,8 @@
 | GW-2026-020-CFG | 限流错误提示优化 | CFG | ACTIVE | `js/app.js` | 2026-11-28 | AI | Search API 限流时给出明确重试提示 |
 | GW-2026-021-CFG | GitHub Pages 正式上线 | CFG | PUBLISHED | `https://fnhiq23.github.io/gitwrapped/` | 2026-11-28 | 创始人+AI | 仓库 Fnhiq23/gitwrapped，全部链接换永久域名，去掉 sharecode |
 | GW-2026-022-CFG | 邮箱验证码抓取工具 | CFG | ACTIVE | `tools/mail_otp.py` | 2026-11-28 | AI | IMAP 读 80306495@qq.com 验证码，授权码走环境变量，已实测 |
+| GW-2026-023-RPT | 目录站自动提交可行性探测 | RPT | ACTIVE | `archive/REP-023-dir-probe.md` | 2026-11-28 | AI | BetaList有官方Agent API，但需自有域名 |
+| GW-2026-024-CFG | 开源改造（MIT） | CFG | PUBLISHED | `LICENSE` + `README.md` | 2026-11-28 | 创始人+AI | MIT协议、badge、在线版引流、贡献引导 |
 
 ---
 
@@ -66,5 +68,5 @@
 
 ## 当前流水号
 
-**下一个可用编号：`GW-2026-023`**
-（注：015=分发资产 · 016=免登录清单 · 017=UTM追踪 · 018=SEO基建 · 019=嵌入组件 · 020=限流提示 · 021=GitHub Pages上线 · 022=邮箱验证码工具）
+**下一个可用编号：`GW-2026-025`**
+（注：015=分发资产 · 016=免登录清单 · 017=UTM追踪 · 018=SEO基建 · 019=嵌入组件 · 020=限流提示 · 021=GitHub Pages上线 · 022=邮箱验证码工具 · 023=目录站探测 · 024=MIT开源）
