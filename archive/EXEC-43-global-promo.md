@@ -21,7 +21,7 @@ AI 有 4 道硬墙：**身份（手机/KYC）→ 通道（IP/反爬）→ 支付
 | 平台侦察 | 罗盘 | 14 平台准入矩阵 + 6 绿灯 API 端点 | GW-2026-033 `PLAT-33-platforms.md` | 319 行 PASS |
 | 软文弹药 | 笔锋 | 5 篇 800-1500 词成品 + 合规披露 | GW-2026-034 `COPY-34-articles.md` | 5 篇 910-1309 词 PASS |
 | 发布工程 | 齿轮 | 3 平台发布器 + 幂等/限流/dry-run | GW-2026-035 `tools/publish.py` | py_compile + dry-run PASS |
-| GitHub 生态 | 蛛网 | topics + 15 awesome list + gh 命令 | GW-2026-036 `GH-36-github.md` | 进行中 |
+| GitHub 生态 | 蛛网 | topics + 15 awesome list + gh 命令 | GW-2026-036 `GH-36-github.md` | PASS（专员超时，创始人代笔收尾）|
 | 增长仪表盘 | 账房 | 单文件 KPI 大屏 + CSV 导出 | GW-2026-037 `growth-dashboard.html` | 747 行 / JS OK PASS |
 | Agent 变现 | 猎金 | 8 平台变现矩阵 + 1h 路径 | GW-2026-038 `MONEY-38-agentbounty.md` | 229 行 PASS |
 
