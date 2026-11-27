@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub 90天 Commit 统计 - 免费生成可分享卡片</title>
+<meta name="description" content="GitHub 90天 commit 统计怎么做？无需登录、零后端，在浏览器本地统计最近90天的提交、活跃天数与最长连续天数，并生成可分享卡片。">
+<meta name="theme-color" content="#080a12">
+<link rel="canonical" href="https://fnhiq23.github.io/gitwrapped/seo/github-90-days.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GitWrapped">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:url" content="https://fnhiq23.github.io/gitwrapped/seo/github-90-days.html">
+<meta property="og:title" content="GitHub 90天 Commit 统计 - 免费生成可分享卡片">
+<meta property="og:description" content="输入用户名，浏览器本地完成 GitHub 90天 commit 统计，生成 1080x1350 可分享卡片。无需登录、无 Token、无后端。">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "GitWrapped",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Web",
+      "url": "https://fnhiq23.github.io/gitwrapped/",
+      "description": "GitHub 90天 commit 统计工具：在浏览器本地统计公开提交、活跃天数、最活跃仓库与最长连续天数，生成可分享卡片。",
+      "inLanguage": "zh-CN",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "GitHub 90天 commit 统计的数字准确吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "commit 总数取公开提交搜索接口的 total_count，对公开仓库是精确值；仓库分布、活跃天数与最长连续天数基于前 300 条样本，重度用户为估算。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "私有仓库的提交会被统计吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不会。公开接口无法读取私有仓库，review 和 issue 也不算 commit，所以结果只代表公开产出。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "需要登录或 GitHub Token 吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不需要。输入公开用户名即可，全部计算在浏览器本地完成，不上传、不存储任何数据。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{--bg:#080a12;--panel:rgba(255,255,255,.045);--bd:rgba(255,255,255,.1);--tx:#f2f4f8;--dim:#9aa3b2;--p:#7c5cff;--g:#00e0b8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.8 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(900px 500px at 50% -180px,rgba(124,92,255,.25),transparent 70%),radial-gradient(700px 420px at 85% 8%,rgba(0,224,184,.13),transparent 70%)}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header{padding:24px 0;border-bottom:1px solid var(--bd);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:17px;color:var(--tx);text-decoration:none}
+.brand b{background:linear-gradient(90deg,var(--p),var(--g));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav a{color:var(--dim);text-decoration:none;font-size:13px;margin-left:16px}
+nav a:hover{color:var(--g)}
+main{padding:52px 0 24px}
+.meta{font-size:12px;color:var(--dim);letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+h1{font-size:clamp(28px,5vw,43px);line-height:1.3;margin:0 0 18px;letter-spacing:-.02em}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--p),var(--g));-webkit-background-clip:text;background-clip:text;color:transparent}
+.dek{font-size:18px;color:var(--dim);margin:0 0 30px}
+.card{background:var(--panel);border:1px solid var(--bd);border-radius:18px;padding:24px 26px}
+p{margin:0 0 17px;color:#c9d1de}
+h2{font-size:21px;margin:34px 0 12px}
+.faq h3{font-size:15px;margin:20px 0 5px;color:var(--g)}
+.cta{display:inline-block;margin-top:12px;background:linear-gradient(90deg,var(--p),var(--g));color:#04060d;font-weight:800;text-decoration:none;padding:15px 28px;border-radius:12px;font-size:16px}
+.cta:hover{filter:brightness(1.12)}
+.sub{display:block;margin-top:14px;font-size:13px;color:var(--dim)}
+.sub a{color:var(--g)}
+footer{border-top:1px solid var(--bd);padding:24px 0 50px;color:var(--dim);font-size:13px}
+footer a{color:var(--g);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<div class="wrap">
+<header>
+<a class="brand" href="../index.html">Git<b>Wrapped</b></a>
+<nav aria-label="主导航"><a href="../index.html">首页</a><a href="../gallery.html">画廊</a></nav>
+</header>
+<main>
+<div class="meta">GitWrapped / 开发者指南</div>
+<h1>GitHub <em>90天 Commit 统计</em>，一眼看清</h1>
+<p class="dek">想知道自己最近 90 天写了多少代码？GitHub 只给你一片绿色方格，这里给出数字。</p>
+<div class="card">
+<p>做一次 GitHub 90天 commit 统计，关键是选对数据源。别再数 PushEvent：GitHub 早已移除其中的 commits 字段，你只能看到"推了一次"，却看不到推了几个 commit。</p>
+<p>正确做法是用提交搜索接口，按作者与日期范围过滤，取返回结果里的 total_count——公开仓库的这个数字是精确的。活跃天数、最活跃仓库和最长连续天数则由提交记录推算；由于只采样前 300 条，重度用户的这几项属于估算。</p>
+<p>三个局限要提前知道：私有仓库不可见，review 和 issue 不算 commit，未认证搜索约每分钟限 10 次。所以数字只代表公开产出，不等于真实工作量。</p>
+<p>GitWrapped 把统计放到浏览器本地：输入用户名，前端直读公开 API，画出一张 1080x1350 卡片，展示 commit 数、活跃天数、最活跃仓库与最长连续天数。无需登录、无 Token、无后端、不存数据。</p>
+</div>
+<h2>常见问题</h2>
+<div class="faq">
+<h3>统计数字准确吗？</h3>
+<p>commit 总数对公开仓库是精确值；仓库、活跃天数与连续天数基于前 300 条样本，重度用户为估算。</p>
+<h3>私有仓库算进去吗？</h3>
+<p>不算。公开接口看不到私有仓库，review 和 issue 也不是 commit，结果只是公开产出的下限。</p>
+<h3>要登录或填 Token 吗？</h3>
+<p>都不需要。输入公开用户名即可，计算全在浏览器本地完成，不上传、不存储。</p>
+</div>
+<a class="cta" href="https://fnhiq23.github.io/gitwrapped/">生成我的 90 天卡片</a>
+<span class="sub">也可前往 <a href="../index.html">生成器首页</a> 与 <a href="../gallery.html">作品画廊</a>。</span>
+</main>
+<footer>GitWrapped 是 MIT 开源独立项目，与 Spotify、GitHub 无关联。 <a href="../index.html">首页</a> &middot; <a href="../gallery.html">画廊</a></footer>
+</div>
+</body>
+</html>

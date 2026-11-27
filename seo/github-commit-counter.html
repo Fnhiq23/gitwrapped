@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub Commit Counter - Count Your Commits Exactly (Free, No Login)</title>
+<meta name="description" content="Need a GitHub commit counter? Learn how to count commits exactly with the Search API total_count, why event counting fails, and generate a free shareable card.">
+<meta name="theme-color" content="#080a12">
+<link rel="canonical" href="https://fnhiq23.github.io/gitwrapped/seo/github-commit-counter.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GitWrapped">
+<meta property="og:url" content="https://fnhiq23.github.io/gitwrapped/seo/github-commit-counter.html">
+<meta property="og:title" content="GitHub Commit Counter - Count Your Commits Exactly">
+<meta property="og:description" content="Learn how a GitHub commit counter really works: Search API total_count, the PushEvent trap, rate limits and a free shareable card.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "GitWrapped",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Web",
+      "url": "https://fnhiq23.github.io/gitwrapped/",
+      "description": "A free GitHub commit counter that counts public commits in your browser and draws a shareable 1080x1350 card. No login, no backend, no data stored.",
+      "inLanguage": "en",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why does my GitHub commit counter show a lower number than expected?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Public APIs only see public repositories. Private commits, code reviews, issue comments and pull request discussions are not counted, so the number always understates total work."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the GitHub commit count exact?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The commit total is exact for public commits because it comes from the commit search API total_count. Repository and streak breakdowns are sampled from the first 300 commits and are estimates for heavy users."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need a GitHub token to count commits?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A username is enough because the data is public. Unauthenticated search is limited to roughly ten requests per minute, so paging should be paced."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{--bg:#080a12;--panel:rgba(255,255,255,.045);--bd:rgba(255,255,255,.1);--tx:#f2f4f8;--dim:#9aa3b2;--p:#7c5cff;--g:#00e0b8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(900px 500px at 50% -180px,rgba(124,92,255,.25),transparent 70%),radial-gradient(700px 420px at 85% 8%,rgba(0,224,184,.13),transparent 70%)}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header{padding:24px 0;border-bottom:1px solid var(--bd);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:17px;color:var(--tx);text-decoration:none}
+.brand b{background:linear-gradient(90deg,var(--p),var(--g));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav a{color:var(--dim);text-decoration:none;font-size:13px;margin-left:16px}
+nav a:hover{color:var(--g)}
+main{padding:52px 0 24px}
+.meta{font-size:12px;color:var(--dim);letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+h1{font-size:clamp(28px,5vw,43px);line-height:1.22;margin:0 0 18px;letter-spacing:-.02em}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--p),var(--g));-webkit-background-clip:text;background-clip:text;color:transparent}
+.dek{font-size:18px;color:var(--dim);margin:0 0 30px}
+.card{background:var(--panel);border:1px solid var(--bd);border-radius:18px;padding:24px 26px}
+p{margin:0 0 17px;color:#c9d1de}
+h2{font-size:21px;margin:34px 0 12px}
+.faq h3{font-size:15px;margin:20px 0 5px;color:var(--g)}
+.cta{display:inline-block;margin-top:12px;background:linear-gradient(90deg,var(--p),var(--g));color:#04060d;font-weight:800;text-decoration:none;padding:15px 28px;border-radius:12px;font-size:16px}
+.cta:hover{filter:brightness(1.12)}
+.sub{display:block;margin-top:14px;font-size:13px;color:var(--dim)}
+.sub a{color:var(--g)}
+footer{border-top:1px solid var(--bd);padding:24px 0 50px;color:var(--dim);font-size:13px}
+footer a{color:var(--g);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<div class="wrap">
+<header>
+<a class="brand" href="../index.html">Git<b>Wrapped</b></a>
+<nav aria-label="Main navigation"><a href="../index.html">Home</a><a href="../gallery.html">Gallery</a></nav>
+</header>
+<main>
+<div class="meta">GitWrapped / Developer Guide</div>
+<h1>A GitHub <em>commit counter</em> that tells the truth</h1>
+<p class="dek">Counting pushes is not the same as counting commits. Here is how to get an exact public number in under a minute.</p>
+<div class="card">
+<p>A GitHub commit counter answers a deceptively simple question: how many commits did I actually push? The obvious approach is to read your public events feed and count PushEvent items, but that no longer works. GitHub removed the commits field from PushEvent, so an event entry tells you that a push happened, not how many commits it contained. Two developers with the same number of pushes can have very different output.</p>
+<p>The reliable method is the commit search endpoint. Query the commits search API with an author filter for your username and a committer-date range covering the last 90 days, then read total_count. That number is exact for public commits. Use the returned items only for extra detail: repository names, dates and the shape of your activity.</p>
+<p>Three caveats matter. First, private repositories are invisible to the public API, so your real output is always higher than the counter shows. Second, unauthenticated search is limited to roughly ten requests per minute; paging too fast will get throttled. Third, reviews, issue comments and merged pull requests are not commits and will never appear in the count.</p>
+<p>Once you have the number, turn it into something shareable. GitWrapped does the counting in your browser and draws a 1080x1350 card with your commit count, top repository, active days and longest streak. No login, no token, no backend, nothing stored.</p>
+</div>
+<h2>Common questions</h2>
+<div class="faq">
+<h3>Why is my count lower than I expected?</h3>
+<p>Private commits and non-commit contributions such as reviews are not visible to a public counter.</p>
+<h3>Is the number exact?</h3>
+<p>The commit total is exact for public commits. Only the repository and streak breakdowns are sampled from the first 300 commits.</p>
+<h3>Can I count commits without connecting an account?</h3>
+<p>Yes. A public username is enough, provided you respect the API rate limit.</p>
+</div>
+<a class="cta" href="https://fnhiq23.github.io/gitwrapped/">Run your free GitHub commit counter</a>
+<span class="sub">Or open the <a href="../index.html">generator home page</a> and <a href="../gallery.html">browse the gallery</a>.</span>
+</main>
+<footer>GitWrapped is an independent, MIT-licensed project. Not affiliated with Spotify or GitHub. <a href="../index.html">Home</a> &middot; <a href="../gallery.html">Gallery</a></footer>
+</div>
+</body>
+</html>

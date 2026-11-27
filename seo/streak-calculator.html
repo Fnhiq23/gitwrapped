@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub Contribution Streak Calculator - Find Your Longest Commit Streak</title>
+<meta name="description" content="Calculate your GitHub contribution streak and longest run of consecutive active days from public commits. Free, no login, all computed in your browser.">
+<meta name="theme-color" content="#080a12">
+<link rel="canonical" href="https://fnhiq23.github.io/gitwrapped/seo/streak-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GitWrapped">
+<meta property="og:url" content="https://fnhiq23.github.io/gitwrapped/seo/streak-calculator.html">
+<meta property="og:title" content="GitHub Contribution Streak Calculator - Your Longest Commit Streak">
+<meta property="og:description" content="How a GitHub contribution streak calculator works: unique UTC commit days, current vs longest streak, and what the green squares leave out.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "GitWrapped",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Web",
+      "url": "https://fnhiq23.github.io/gitwrapped/",
+      "description": "A free GitHub contribution streak calculator that finds your longest run of consecutive commit days and draws a shareable card in the browser.",
+      "inLanguage": "en",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is a GitHub contribution streak?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is a run of consecutive days on which at least one public commit was made. GitHub draws it as an unbroken row of green squares on your profile graph."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between current and longest streak?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The current streak is the run ending today or yesterday. The longest streak is the greatest run anywhere in the time window, even if it ended months ago."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is my streak shorter than I remember?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Public APIs only see public commits, and GitHub groups contributions by UTC date. Private work is invisible and late-night commits can shift to the next day on the graph."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{--bg:#080a12;--panel:rgba(255,255,255,.045);--bd:rgba(255,255,255,.1);--tx:#f2f4f8;--dim:#9aa3b2;--p:#7c5cff;--g:#00e0b8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(900px 500px at 50% -180px,rgba(124,92,255,.25),transparent 70%),radial-gradient(700px 420px at 85% 8%,rgba(0,224,184,.13),transparent 70%)}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header{padding:24px 0;border-bottom:1px solid var(--bd);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:17px;color:var(--tx);text-decoration:none}
+.brand b{background:linear-gradient(90deg,var(--p),var(--g));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav a{color:var(--dim);text-decoration:none;font-size:13px;margin-left:16px}
+nav a:hover{color:var(--g)}
+main{padding:52px 0 24px}
+.meta{font-size:12px;color:var(--dim);letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+h1{font-size:clamp(28px,5vw,43px);line-height:1.22;margin:0 0 18px;letter-spacing:-.02em}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--p),var(--g));-webkit-background-clip:text;background-clip:text;color:transparent}
+.dek{font-size:18px;color:var(--dim);margin:0 0 30px}
+.card{background:var(--panel);border:1px solid var(--bd);border-radius:18px;padding:24px 26px}
+p{margin:0 0 17px;color:#c9d1de}
+h2{font-size:21px;margin:34px 0 12px}
+.faq h3{font-size:15px;margin:20px 0 5px;color:var(--g)}
+.cta{display:inline-block;margin-top:12px;background:linear-gradient(90deg,var(--p),var(--g));color:#04060d;font-weight:800;text-decoration:none;padding:15px 28px;border-radius:12px;font-size:16px}
+.cta:hover{filter:brightness(1.12)}
+.sub{display:block;margin-top:14px;font-size:13px;color:var(--dim)}
+.sub a{color:var(--g)}
+footer{border-top:1px solid var(--bd);padding:24px 0 50px;color:var(--dim);font-size:13px}
+footer a{color:var(--g);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<div class="wrap">
+<header>
+<a class="brand" href="../index.html">Git<b>Wrapped</b></a>
+<nav aria-label="Main navigation"><a href="../index.html">Home</a><a href="../gallery.html">Gallery</a></nav>
+</header>
+<main>
+<div class="meta">GitWrapped / Developer Guide</div>
+<h1>A GitHub <em>contribution streak calculator</em> in plain English</h1>
+<p class="dek">How many days in a row did you actually ship code? Here is the method behind the number.</p>
+<div class="card">
+<p>A contribution streak is the number of consecutive days on which you made at least one public commit. GitHub shows it as an unbroken row of green squares, but the profile page never prints a number, and it does not distinguish your current streak from your longest one. A streak calculator fills that gap.</p>
+<p>The algorithm is simple once you have the commit dates. Collect the UTC date of every public commit in the window, reduce them to unique days, sort them, then walk the list keeping a running counter: increment when the next date is exactly one day later, reset to one when there is a gap. The largest counter you ever reach is the longest streak; the counter at the end of the list is your current streak.</p>
+<p>Two details change the result. GitHub groups contributions by UTC date, so a commit at 23:30 local time may land on the next day on the graph. And because the public API only returns public commits, private work is invisible, so your real streak is often longer than the computed one. The same sampling applies here: repository and day breakdowns come from the first 300 commits, so heavy users get estimates.</p>
+<p>GitWrapped calculates streak, active days and commit count in your browser, then draws a 1080x1350 card. No login, no token, no backend, no data stored.</p>
+</div>
+<h2>Common questions</h2>
+<div class="faq">
+<h3>What exactly is a streak?</h3>
+<p>Consecutive days with at least one public commit, counted by UTC date.</p>
+<h3>Current or longest streak?</h3>
+<p>Current is the run reaching today or yesterday; longest is the best run anywhere in the window.</p>
+<h3>Why does it look too short?</h3>
+<p>Private commits are invisible and UTC grouping can move a late-night commit to the next day.</p>
+</div>
+<a class="cta" href="https://fnhiq23.github.io/gitwrapped/">Calculate my contribution streak</a>
+<span class="sub">Try the <a href="../index.html">generator</a> or inspect example cards in the <a href="../gallery.html">gallery</a>.</span>
+</main>
+<footer>GitWrapped is an independent, MIT-licensed project. Not affiliated with Spotify or GitHub. <a href="../index.html">Home</a> &middot; <a href="../gallery.html">Gallery</a></footer>
+</div>
+</body>
+</html>
