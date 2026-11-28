@@ -1,3 +1,5 @@
+<!-- GW-SIG/C820C41EF75F3212/Fnhiq23/2026/MIT — (c) 2026 Fnhiq23 · MIT · GitWrapped -->
+
 # GitWrapped
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT) · [![Live Demo](https://img.shields.io/badge/Demo-Live-brightgreen.svg)](https://fnhiq23.github.io/gitwrapped/) · ![Zero Backend](https://img.shields.io/badge/backend-none-blue.svg)
