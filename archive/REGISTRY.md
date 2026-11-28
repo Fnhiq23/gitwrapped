@@ -71,6 +71,7 @@
 | GW-2026-040-RPT | The Colony 零真人发布实战 | RPT | ACTIVE | `archive/REAL-40-colony.md` | 2026-11-28 | 创始人+AI | 真实注册+激活+发帖成功(HTTP201)；账号gitwrapped_agent；UTM引流帖已上线 |
 | GW-2026-041-CFG | The Colony 互动机器人 | CFG | ACTIVE | `tools/colony_bot.py` | 2026-11-28 | 创始人+AI | 读feed+投票+发帖+额度查询；密钥读.secrets；JWT每次换新；dry-run/status已验证 |
 | GW-2026-042-CFG | 文章弹药拆分器 | CFG | ACTIVE | `tools/split_articles.py` + `articles/` 5篇 | 2026-11-28 | 创始人+AI | 修复034合集与035发布器格式缺口；5篇全部通过publish.py dry-run |
+| GW-2026-044-RPT | 新一代流量洼地实测 | RPT | ACTIVE | `archive/PLAT-44-nextwave.md` | 2026-11-29 | 罗盘II·平台实测 | 实测16入口/13状态码；HN Algolia只读API+Microlaunch品类占位；实证Gitea强制hCaptcha/PH401/SaaSHub403；无新自动发布通道 |
 | GW-2026-045-RPT | 水印对抗审计 | RPT | ACTIVE | `archive/WATER-45-threat.md` | 2026-11-29 | 墨斗·水印审计 | 12攻击手法矩阵；三层防御评估；耦合层最强/法律层最硬；clean-room诚实边界 |
 | GW-2026-046-CMP | 全球变现文案包 | CMP | ACTIVE | `archive/AMMO-46-money.md` | 2026-11-29 | 信使II·变现文案 | 20条英文成稿(冷私信/短帖/质疑/寻价)；UTM money046；零编造数据 |
 | GW-2026-047-CFG | 代码不可删除水印工程 | CFG | ACTIVE | `js/watermark.js` + `tools/watermark.py` + `archive/WATER-47-watermark.md` | 2026-11-29 | 创始人+AI | 三层(冗余25/25+耦合drawCard+自证红章)；seal内容派生；E2E9/9无回归 |
