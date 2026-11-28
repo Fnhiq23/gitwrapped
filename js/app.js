@@ -516,6 +516,13 @@ async function generate(username) {
     resultEl.hidden = false;
     resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
     funnel('generate-ok');
+    // WTP: record paywall impression + assigned value-frame (once per session)
+    try {
+      if (window.GW_WTP) {
+        window.GW_WTP.recordImpression('card-result');
+        window.GW_WTP.recordFrame(window.GW_WTP.getVariant().frame);
+      }
+    } catch (e) {}
     // Fission: unlock badges + render invite/progress block (guarded, optional)
     try {
       if (window.GWLoop) {
@@ -645,6 +652,8 @@ $('shareBtn').addEventListener('click', shareText);
 // --- Unlock flow: zero-touch for the founder ---
 // Step 1: open PayPal.Me with amount pre-filled.
 $('unlockBtn').addEventListener('click', () => {
+  // WTP: measure PayPal-link hesitation (open-then-return = friction signal)
+  try { if (window.GW_WTP) window.GW_WTP.recordPayPalOpen(); } catch (e) {}
   window.open(CONFIG.paymentUrl, '_blank', 'noopener');
   const confirmMsg = $('confirmMsg');
   if (confirmMsg) confirmMsg.hidden = false;
@@ -658,6 +667,8 @@ function unlockCard() {
   unlocked = true;
   try { localStorage.setItem('gw_unlocked', '1'); } catch (e) {}
   funnel('pay-confirm');
+  // WTP: close the dwell loop (pay-confirm is the only real conversion signal)
+  try { if (window.GW_WTP) window.GW_WTP.recordPayConfirm(); } catch (e) {}
 
   // Read custom signature and persist it.
   const sigInput = $('signatureInput');
