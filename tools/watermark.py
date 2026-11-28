@@ -33,7 +33,8 @@ CANONICAL = "GitWrapped|Fnhiq23|MIT|2026|attribution-seal"
 # archive/ already carry their own编号 header and are intentionally excluded.
 CODE_FILES = [
     "index.html", "gallery.html", "dashboard.html", "growth-dashboard.html",
-    "embed.html", "embed.js", "sitemap.xml", "llms.txt",
+    "embed.html", "embed.js", "sitemap.xml", "llms.txt", "ECOSYSTEM.html",
+    "favicon.svg", "README.md", "CNAME.example", "LICENSE",
     "js/app.js", "js/gallery.js", "js/watermark.js",
     "css/style.css", "css/gallery.css",
     "tools/colony_bot.py", "tools/mail_otp.py", "tools/publish.py",
@@ -51,13 +52,13 @@ BANNER_TEXT = (
 
 
 def comment_style(path):
-    if path.endswith((".html", ".xml")):
+    if path.endswith((".html", ".xml", ".svg")):
         return "html"
     if path.endswith((".css", ".js")):
         return "c"
-    if path.endswith((".py",)):
-        return "hash"
-    return "hash"  # llms.txt / others
+    if path.endswith(".md"):
+        return "html"  # markdown renders HTML comments invisibly
+    return "hash"  # .py, llms.txt, CNAME.example, LICENSE, others
 
 
 def banner(path):

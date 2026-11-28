@@ -98,6 +98,13 @@ function funnel(step) {
   } catch (e) {}
 }
 
+// --- Fission: record an incoming invite on page load (zero-backend, local only) ---
+try {
+  if (window.GWLoop && window.GWLoop.recordVisit) {
+    window.GWLoop.recordVisit(location.search);
+  }
+} catch (e) {}
+
 /* ---------- DOM ---------- */
 const $ = (id) => document.getElementById(id);
 const form = $('wrapForm');
@@ -562,7 +569,11 @@ function downloadCard(forceHideToast) {
 function shareText() {
   if (!lastStats) return;
   const s = lastStats;
-  const text = `My last 90 days in code: ${s.commits} commits, ${s.repoCount} repos, ${s.activeDays} active days. Get your own 👉 ${CONFIG.siteUrl}`;
+  // Fission: use the loop engine's share text so it carries this user's
+  // referral code. Falls back to the plain URL if loop.js is absent.
+  const text = (typeof window !== 'undefined' && window.GWLoop && window.GWLoop.shareText)
+    ? window.GWLoop.shareText(s)
+    : `My last 90 days in code: ${s.commits} commits, ${s.repoCount} repos, ${s.activeDays} active days. Get your own 👉 ${CONFIG.siteUrl}`;
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(text).then(() => {
       $('shareBtn').textContent = 'Copied! ✓';

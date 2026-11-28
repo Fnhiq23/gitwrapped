@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<!-- GW-SIG/C820C41EF75F3212/Fnhiq23/2026/MIT — (c) 2026 Fnhiq23 · MIT · GitWrapped -->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="gw-sig" content="GW-SIG/C820C41EF75F3212/Fnhiq23/2026/MIT" />
+<title>GitWrapped · 生态经济体全景报告</title>
+<style>
+:root{
+  --bg:#080a12;--panel:rgba(255,255,255,0.045);--panel2:rgba(255,255,255,0.075);
+  --text:#f2f4f8;--dim:#9aa3b2;--accent:#7c5cff;--accent2:#00e0b8;--danger:#ff6b81;--warn:#ffd166;
+  --line:rgba(255,255,255,0.09);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6;
+  background-image:radial-gradient(circle at 15% 0%,rgba(124,92,255,0.12),transparent 40%),radial-gradient(circle at 85% 10%,rgba(0,224,184,0.09),transparent 40%);}
+.wrap{max-width:1080px;margin:0 auto;padding:40px 22px 80px}
+header{text-align:center;padding:30px 0 20px}
+.sig{font-family:ui-monospace,monospace;font-size:10px;color:var(--accent2);letter-spacing:1px;opacity:.75}
+h1{font-size:30px;font-weight:800;margin:12px 0 8px;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--dim);font-size:14px;max-width:680px;margin:0 auto}
+.pills{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.pill{font-size:11px;padding:5px 11px;border:1px solid var(--line);border-radius:20px;color:var(--dim);background:var(--panel)}
+.pill b{color:var(--accent2)}
+section{margin-top:38px}
+h2{font-size:19px;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+h2 .n{font-family:ui-monospace,monospace;font-size:12px;color:var(--accent);border:1px solid var(--accent);border-radius:6px;padding:2px 7px}
+h2 .tag{font-size:10px;color:var(--dim);font-weight:400}
+.lead{color:var(--dim);font-size:13px;margin-bottom:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin:12px 0}
+.grid{display:grid;gap:14px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:760px){.g3,.g2,.g4{grid-template-columns:1fr}}
+.kpi{text-align:center;padding:18px}
+.kpi .v{font-size:28px;font-weight:800;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.kpi .l{font-size:12px;color:var(--dim);margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--accent2);font-weight:600;font-size:12px;white-space:nowrap}
+td{color:var(--dim)}
+td b{color:var(--text)}
+code{font-family:ui-monospace,monospace;background:rgba(124,92,255,0.13);color:var(--accent2);padding:1px 6px;border-radius:4px;font-size:12px}
+.axiom{border-left:3px solid var(--accent);padding:12px 16px;background:var(--panel);border-radius:0 10px 10px 0;margin:10px 0}
+.axiom b{color:var(--text)}
+.axiom .imp{color:var(--accent2);font-size:12px;margin-top:4px}
+.bar{height:8px;border-radius:6px;background:rgba(255,255,255,0.08);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;margin:16px 0}
+.node{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:12px;text-align:center;min-width:100px}
+.node b{display:block;color:var(--accent2);font-size:11px;margin-bottom:2px}
+.arw{color:var(--accent);font-size:18px}
+.tl{position:relative;padding-left:26px}
+.tl:before{content:"";position:absolute;left:8px;top:4px;bottom:4px;width:2px;background:linear-gradient(var(--accent),var(--accent2))}
+.tli{position:relative;padding:8px 0 8px 8px}
+.tli:before{content:"";position:absolute;left:-22px;top:14px;width:10px;height:10px;border-radius:50%;background:var(--accent2);border:2px solid var(--bg)}
+.tli .id{font-family:ui-monospace,monospace;font-size:11px;color:var(--accent)}
+.tli .t{font-size:13px;color:var(--text);font-weight:600}
+.tli .d{font-size:12px;color:var(--dim)}
+.note{font-size:11px;color:var(--dim);border-top:1px dashed var(--line);margin-top:16px;padding-top:12px}
+.foot{text-align:center;color:var(--dim);font-size:11px;margin-top:50px;padding-top:20px;border-top:1px solid var(--line)}
+.amp{color:var(--warn)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="sig">GW-SIG/C820C41EF75F3212/Fnhiq23/2026/MIT</div>
+  <h1>GitWrapped · 生态经济体全景报告</h1>
+  <p class="sub">以第一性原理设计的自生长生态：深度绑定 × 广度绑定 × 裂变 × 价值闭环 × 不可删除水印。零后端、零预算、全球分发。</p>
+  <div class="pills">
+    <span class="pill">状态 <b>已上线</b></span>
+    <span class="pill">线上提交 <b>0fc8ebf</b></span>
+    <span class="pill">水印覆盖 <b>29/29</b></span>
+    <span class="pill">E2E <b>9/9 PASS</b></span>
+    <span class="pill">产物 <b>GW-050~053</b></span>
+  </div>
+</header>
+
+<section>
+  <h2><span class="n">01</span> 第一性原理 <span class="tag">从不可再分的公理出发</span></h2>
+  <p class="lead">生态健康度 H = 绑定强度 B × 裂变系数 K × 价值捕获率 C × 水印存活率 W —— 任一因子为 0，生态归零。</p>
+  <div class="grid g3">
+    <div class="card axiom"><b>公理 1 · 迁移成本</b><div>离开成本 = 已沉淀的不可迁移价值。沉淀越多越难走。<div class="imp">→ 深度绑定：历史/成就/署名身份</div></div></div>
+    <div class="card axiom"><b>公理 2 · 分享动机</b><div>分享若对用户无益，就不会发生。分享必须兑现价值。<div class="imp">→ 裂变：分享本身即奖励</div></div></div>
+    <div class="card axiom"><b>公理 3 · 价值闭环</b><div>创造→捕获→分配→再投入，循环才自持。<div class="imp">→ 经济体系：每条价值都有回流</div></div></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">02</span> 增长飞轮 <span class="tag">病毒系数 K &gt; 1 的自我强化循环</span></h2>
+  <div class="card">
+    <div class="flow">
+      <div class="node"><b>①</b>生成专属卡</div><span class="arw">→</span>
+      <div class="node"><b>②</b>分享带 ref</div><span class="arw">→</span>
+      <div class="node"><b>③</b>好友生成卡</div><span class="arw">→</span>
+      <div class="node"><b>④</b>邀请者解锁</div><span class="arw">→</span>
+      <div class="node"><b>⑤⑥</b>沉淀+变现</div><span class="arw">↺</span>
+    </div>
+    <table>
+      <tr><th>杠杆</th><th>当前</th><th>优化后</th><th>说明</th></tr>
+      <tr><td><b>分享次数 s</b></td><td>1</td><td>2（生成+下载各一次）</td><td>在用户旅程 10 个节点埋引导</td></tr>
+      <tr><td><b>分享转化 c</b></td><td>0.15</td><td class="amp">0.5（分享直接兑权益）</td><td>核心杠杆：求人分享 → 分享即奖励</td></tr>
+      <tr><td><b>单次邀请 n</b></td><td>1.0</td><td>1.5</td><td>团队卡/对比卡促多人</td></tr>
+      <tr><td><b>病毒系数 K</b></td><td>0.15</td><td><b style="color:var(--accent2)">≈1.5（自持）</b></td><td>K=s×c×n，&gt;1 即指数增长</td></tr>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">03</span> 绑定机制 <span class="tag">让用户走不掉 + 圈子都用</span></h2>
+  <div class="grid g2">
+    <div class="card">
+      <b style="color:var(--accent)">深度绑定（提高个人迁移成本）</b>
+      <table>
+        <tr><th>机制</th><th>零后端实现</th></tr>
+        <tr><td>历史卡片墙</td><td>本地存多期卡片元数据</td></tr>
+        <tr><td>年度/季度对比</td><td>本地按时间戳存快照</td></tr>
+        <tr><td>成就徽章</td><td>基于 stats 计算并存集合</td></tr>
+        <tr><td>自定义署名</td><td>像素级嵌入卡片</td></tr>
+        <tr><td>不可删除水印</td><td>GW_SIG 三层体系</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <b style="color:var(--accent2)">广度绑定（网络效应）</b>
+      <table>
+        <tr><th>机制</th><th>诚实边界</th></tr>
+        <tr><td>邀请关系链</td><td>仅本地近似归因</td></tr>
+        <tr><td>团队/组织卡</td><td>图片拼合，非实时</td></tr>
+        <tr><td>社交证明画廊</td><td>静态，自愿提交</td></tr>
+      </table>
+      <p class="note">零后端无法跨设备精确归因，这是物理约束，不是缺陷。设计上接受近似。</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">04</span> 经济体系 <span class="tag">价值创造 → 捕获 → 分配 → 再投入</span></h2>
+  <div class="card">
+    <table>
+      <tr><th>层级</th><th>价值主张</th><th>定价</th><th>作用</th></tr>
+      <tr><td><b>免费层</b></td><td>基础卡（带水印）</td><td>$0</td><td>获客，喂裂变漏斗</td></tr>
+      <tr><td><b>创作者层</b></td><td>去水印+2主题+署名+2×高清</td><td>$5 一次性</td><td>主收入</td></tr>
+      <tr><td><b>裂变层</b></td><td>邀请 N 人解锁创作者权益</td><td>邀请换</td><td>零成本获客，提 K</td></tr>
+      <tr><td><b>赞助层（未来）</b></td><td>卡片品牌位</td><td>待定</td><td>B 端收入</td></tr>
+      <tr><td><b>团队层（未来）</b></td><td>组织榜单+批量卡</td><td>待定</td><td>高客单价</td></tr>
+    </table>
+    <p class="note">$5 经 PayPal 平台费+跨境费后净约 $4.25（区间 $4.25–4.80 视地区，取保守值）。记账建议：用户 30% / 项目 35% / 增长 35%。当前无自动分账；唯一硬数据是到账额，其余 KPI 为自报上界估计。</p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">05</span> 不可删除水印 <span class="tag">生态的价值锚</span></h2>
+  <div class="grid g3">
+    <div class="card kpi"><div class="v">29/29</div><div class="l">代码文件签名覆盖</div></div>
+    <div class="card kpi"><div class="v">3 层</div><div class="l">冗余 + 耦合 + 自证</div></div>
+    <div class="card kpi"><div class="v">9/9</div><div class="l">E2E 无回归</div></div>
+  </div>
+  <div class="card">
+    <table>
+      <tr><th>层</th><th>机制</th><th>效果</th></tr>
+      <tr><td>冗余层</td><td>签名埋进 29 文件 + meta + LICENSE + git 历史</td><td>删一处删不干净</td></tr>
+      <tr><td>耦合层</td><td>drawCard() 读 GW_SIG.* 绘制卡片</td><td>删签名→卡片盖红章</td></tr>
+      <tr><td>自证层</td><td>运行时 attest() + 离线 verify 脚本</td><td>篡改可检出</td></tr>
+    </table>
+    <p class="note">Seal <code>C820C41EF75F3212</code> 是 SHA-256 内容派生，改 seal 自身即被检出。诚实边界：clean-room 重写/裁截图技术上无解，靠 MIT 版权条款 + 社区声誉追责。</p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">06</span> 专员团队 <span class="tag">三组并行 · 各设 KPI</span></h2>
+  <div class="card">
+    <table>
+      <tr><th>小组</th><th>专员</th><th>KPI</th><th>产物</th></tr>
+      <tr><td><b>开发组</b></td><td>磐石·裂变引擎</td><td>可运行 JS 模块 + 接入说明</td><td>DEV-50 / GW-050</td></tr>
+      <tr><td><b>运营组</b></td><td>衡策·生态经济</td><td>绑定/裂变/价值闭环设计</td><td>ECO-51 / GW-051</td></tr>
+      <tr><td><b>推广组</b></td><td>燎原·裂变弹药</td><td>15 条裂变文案 + 10 触发点</td><td>VIRAL-52 / GW-052</td></tr>
+      <tr><td><b>创始人</b></td><td>生态总纲 + 水印 + 报告</td><td>顶层设计 + 29/29 水印 + 可视化</td><td>ECO-053 / WATER-47</td></tr>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">07</span> 产物时间线 <span class="tag">编号存档 GW-026 ~ 053</span></h2>
+  <div class="card tl">
+    <div class="tli"><span class="id">GW-026~032</span> <span class="t">首轮六专员 + CRO 转化改造</span><div class="d">竞品/转化/SEO/弹药/数据/变现；9/9 E2E，修复 2 个真实 bug</div></div>
+    <div class="tli"><span class="id">GW-033~043</span> <span class="t">全球推广战役</span><div class="d">6 专员 + The Colony 零真人发帖实战 + 自动发布流水线</div></div>
+    <div class="tli"><span class="id">GW-044~049</span> <span class="t">水印工程 + 三组专员</span><div class="d">不可删除水印三层落地，16 平台实测，20 条变现文案</div></div>
+    <div class="tli"><span class="id">GW-050~053</span> <span class="t">生态经济体设计（本轮）</span><div class="d">裂变引擎 + 经济体系 + 裂变弹药 + 总纲 + 本可视化报告</div></div>
+  </div>
+</section>
+
+<div class="foot">
+  GitWrapped · MIT © 2026 Fnhiq23 · <span class="sig">GW-SIG/C820C41EF75F3212/Fnhiq23/2026/MIT</span><br/>
+  本报告数据来自 archive/ 产物档案；所有数据仅浏览器本地计算，零后端、零上传。
+</div>
+</div>
+</body>
+</html>
