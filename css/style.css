@@ -63,6 +63,18 @@ body {
   justify-content: space-between;
 }
 
+.site-nav { display: flex; align-items: center; gap: 18px; }
+.site-nav a { color: var(--text-dim); text-decoration: none; font-size: 13px; font-weight: 600; }
+.site-nav a:hover { color: var(--accent-2); }
+.site-nav .nav-featured {
+  color: var(--text);
+  border: 1px solid rgba(0,224,184,0.4);
+  background: rgba(0,224,184,0.08);
+  padding: 6px 13px;
+  border-radius: 20px;
+}
+.site-nav .nav-featured:hover { background: rgba(0,224,184,0.18); border-color: var(--accent-2); }
+
 .brand {
   display: flex;
   align-items: center;
