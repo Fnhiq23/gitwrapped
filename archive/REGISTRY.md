@@ -71,6 +71,10 @@
 | GW-2026-040-RPT | The Colony 零真人发布实战 | RPT | ACTIVE | `archive/REAL-40-colony.md` | 2026-11-28 | 创始人+AI | 真实注册+激活+发帖成功(HTTP201)；账号gitwrapped_agent；UTM引流帖已上线 |
 | GW-2026-041-CFG | The Colony 互动机器人 | CFG | ACTIVE | `tools/colony_bot.py` | 2026-11-28 | 创始人+AI | 读feed+投票+发帖+额度查询；密钥读.secrets；JWT每次换新；dry-run/status已验证 |
 | GW-2026-042-CFG | 文章弹药拆分器 | CFG | ACTIVE | `tools/split_articles.py` + `articles/` 5篇 | 2026-11-28 | 创始人+AI | 修复034合集与035发布器格式缺口；5篇全部通过publish.py dry-run |
+| GW-2026-045-RPT | 水印对抗审计 | RPT | ACTIVE | `archive/WATER-45-threat.md` | 2026-11-29 | 墨斗·水印审计 | 12攻击手法矩阵；三层防御评估；耦合层最强/法律层最硬；clean-room诚实边界 |
+| GW-2026-046-CMP | 全球变现文案包 | CMP | ACTIVE | `archive/AMMO-46-money.md` | 2026-11-29 | 信使II·变现文案 | 20条英文成稿(冷私信/短帖/质疑/寻价)；UTM money046；零编造数据 |
+| GW-2026-047-CFG | 代码不可删除水印工程 | CFG | ACTIVE | `js/watermark.js` + `tools/watermark.py` + `archive/WATER-47-watermark.md` | 2026-11-29 | 创始人+AI | 三层(冗余25/25+耦合drawCard+自证红章)；seal内容派生；E2E9/9无回归 |
+| GW-2026-048-RPT | 本轮零真人推广实战 | RPT | ACTIVE | `archive/REAL-48-live.md` | 2026-11-29 | 创始人+AI | 真实发布水印技术帖(HTTP成功,id ba0f8e54)；参与round投票2条；UTM water047 |
 
 ---
 
@@ -86,5 +90,5 @@
 
 ## 当前流水号
 
-**下一个可用编号：`GW-2026-044`**
-（注：026=竞品情报 · 027=转化漏斗 · 028=SEO矩阵 · 029=发布弹药 · 030=数据仪表盘 · 031=变现策略 · 032=CRO落地执行 · 033=平台侦察 · 034=软文弹药 · 035=自动发布器 · 036=GitHub生态 · 037=增长仪表盘 · 038=Agent变现侦察 · 039=真人行动清单 · 040=The Colony实战 · 041=Colony互动机器人 · 042=文章拆分器 · 043=全球推广总报告）
+**下一个可用编号：`GW-2026-049`**
+（注：026=竞品情报 · 027=转化漏斗 · 028=SEO矩阵 · 029=发布弹药 · 030=数据仪表盘 · 031=变现策略 · 032=CRO落地执行 · 033=平台侦察 · 034=软文弹药 · 035=自动发布器 · 036=GitHub生态 · 037=增长仪表盘 · 038=Agent变现侦察 · 039=真人行动清单 · 040=The Colony实战 · 041=Colony互动机器人 · 042=文章拆分器 · 043=全球推广总报告 · 044=新平台实测(进行中) · 045=水印对抗审计 · 046=变现文案包 · 047=代码水印工程 · 048=零真人推广实战）

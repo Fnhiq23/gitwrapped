@@ -5,6 +5,18 @@
 
 'use strict';
 
+/* ---------- Attribution seal (coupling layer of the watermark) ----------
+ * Inline fallback mirrors js/watermark.js. The authoritative, frozen copy is
+ * loaded from that module before this file; this duplicate exists so that
+ * deleting watermark.js alone cannot strip attribution — it only makes the
+ * card self-flag via attest(). See tools/watermark.py --verify. */
+const GW_SIG_FALLBACK = Object.freeze({
+  seal: 'C820C41EF75F3212',
+  marker: 'GW-SIG/C820C41EF75F3212/Fnhiq23/2026/MIT',
+  project: 'GitWrapped', author: 'Fnhiq23', license: 'MIT', year: 2026,
+});
+const GW_SIG = (typeof window !== 'undefined' && window.GW_SIG) ? window.GW_SIG : GW_SIG_FALLBACK;
+
 /* ---------- Config: replace these with your own before launch ---------- */
 const CONFIG = {
   paymentUrl: 'https://www.paypal.me/fnhiq23/5USD', // PayPal.Me — /5USD pre-fills the amount
@@ -352,7 +364,7 @@ function drawCard(stats, targetCanvas, targetCtx, scale) {
   c.font = '600 24px -apple-system, "Segoe UI", Roboto, sans-serif';
   const footerLeft = (unlocked && customSignature)
     ? 'Curated by @' + customSignature.replace(/^@/, '')
-    : 'Made with GitWrapped';
+    : 'Made with ' + GW_SIG.project;
   c.fillText(footerLeft, 72, H - 88);
 
   c.textAlign = 'right';
@@ -368,7 +380,7 @@ function drawCard(stats, targetCanvas, targetCtx, scale) {
     c.font = '700 34px -apple-system, "Segoe UI", Roboto, sans-serif';
     for (let y = 120; y < H; y += 150) {
       for (let x = -200; x < W + 200; x += 420) {
-        c.fillText('GITWRAPPED · PREVIEW', x, y);
+        c.fillText(GW_SIG.project.toUpperCase() + ' · PREVIEW', x, y);
       }
     }
     // Central diagonal band so the free card is unmistakably a preview.
@@ -384,6 +396,17 @@ function drawCard(stats, targetCanvas, targetCtx, scale) {
     c.fillText('PREVIEW — UNLOCK CLEAN VERSION', 0, 14);
     c.restore();
   }
+
+  // Self-attestation layer: if the DOM meta marker was removed or edited,
+  // stamp every exported card. Attribution survives signature tampering.
+  try {
+    const meta = document.querySelector('meta[name="gw-sig"]');
+    const domMarker = meta ? meta.getAttribute('content') : null;
+    if (domMarker !== GW_SIG.marker && typeof window.GW_STAMP_TAMPER === 'function') {
+      window.GW_STAMP_TAMPER(c, W, H);
+    }
+  } catch (e) { /* fail-open: never break the card over a check */ }
+
   c.restore();
 }
 

@@ -1,3 +1,6 @@
+# GW-SIG/C820C41EF75F3212/Fnhiq23/2026/MIT — (c) 2026 Fnhiq23 · MIT · GitWrapped
+# Attribution is coupled into rendering; see js/watermark.js + tools/watermark.py.
+# Removing this marker is a license violation and is caught by verification.
 #!/usr/bin/env python3
 """GW-2026-042-CFG · 文章弹药拆分器
 
