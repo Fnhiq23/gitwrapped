@@ -33,7 +33,7 @@ CANONICAL = "GitWrapped|Fnhiq23|MIT|2026|attribution-seal"
 # archive/ already carry their own编号 header and are intentionally excluded.
 CODE_FILES = [
     "index.html", "gallery.html", "dashboard.html", "growth-dashboard.html",
-    "embed.html", "embed.js", "sitemap.xml", "llms.txt", "ECOSYSTEM.html", "WTP.html", "B2B.html",
+    "embed.html", "embed.js", "sitemap.xml", "llms.txt", "ECOSYSTEM.html", "WTP.html", "B2B.html", "SCALE.html",
     "team.html", "favicon.svg", "README.md", "CNAME.example", "LICENSE",
     "js/app.js", "js/gallery.js", "js/watermark.js", "js/loop.js", "js/wtp.js", "js/team.js",
     "css/style.css", "css/gallery.css",
