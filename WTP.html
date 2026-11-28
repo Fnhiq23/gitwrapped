@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<!-- GW-SIG/C820C41EF75F3212/Fnhiq23/2026/MIT — (c) 2026 Fnhiq23 · MIT · GitWrapped -->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="gw-sig" content="GW-SIG/C820C41EF75F3212/Fnhiq23/2026/MIT" />
+<title>GitWrapped · 支付意愿第一性原理报告</title>
+<style>
+:root{
+  --bg:#080a12;--panel:rgba(255,255,255,0.045);--panel2:rgba(255,255,255,0.075);
+  --text:#f2f4f8;--dim:#9aa3b2;--accent:#7c5cff;--accent2:#00e0b8;--danger:#ff6b81;--warn:#ffd166;--line:rgba(255,255,255,0.09);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6;
+  background-image:radial-gradient(circle at 15% 0%,rgba(124,92,255,0.13),transparent 40%),radial-gradient(circle at 85% 10%,rgba(0,224,184,0.09),transparent 40%);}
+.wrap{max-width:1080px;margin:0 auto;padding:40px 22px 80px}
+header{text-align:center;padding:30px 0 20px}
+.sig{font-family:ui-monospace,monospace;font-size:10px;color:var(--accent2);letter-spacing:1px;opacity:.75}
+h1{font-size:30px;font-weight:800;margin:12px 0 8px;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--dim);font-size:14px;max-width:700px;margin:0 auto}
+.pills{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.pill{font-size:11px;padding:5px 11px;border:1px solid var(--line);border-radius:20px;color:var(--dim);background:var(--panel)}
+.pill b{color:var(--accent2)}
+section{margin-top:38px}
+h2{font-size:19px;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+h2 .n{font-family:ui-monospace,monospace;font-size:12px;color:var(--accent);border:1px solid var(--accent);border-radius:6px;padding:2px 7px}
+h2 .tag{font-size:10px;color:var(--dim);font-weight:400}
+.lead{color:var(--dim);font-size:13px;margin-bottom:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin:12px 0}
+.grid{display:grid;gap:14px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:760px){.g3,.g2{grid-template-columns:1fr}}
+.kpi{text-align:center;padding:18px}
+.kpi .v{font-size:26px;font-weight:800;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.kpi .l{font-size:12px;color:var(--dim);margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--accent2);font-weight:600;font-size:12px;white-space:nowrap}
+td{color:var(--dim)}
+td b{color:var(--text)}
+code{font-family:ui-monospace,monospace;background:rgba(124,92,255,0.13);color:var(--accent2);padding:1px 6px;border-radius:4px;font-size:12px}
+.eq{text-align:center;font-size:18px;font-weight:700;padding:20px;background:var(--panel);border:1px solid var(--accent);border-radius:12px;margin:12px 0}
+.eq .v{color:var(--accent2)}.eq .p{color:var(--danger)}
+.bar{height:8px;border-radius:6px;background:rgba(255,255,255,0.08);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.hook{border-left:3px solid var(--accent);padding:10px 14px;background:var(--panel);border-radius:0 10px 10px 0;margin:8px 0;font-size:13px}
+.hook b{color:var(--text)}.hook .m{color:var(--accent2);font-size:11px}
+.note{font-size:11px;color:var(--dim);border-top:1px dashed var(--line);margin-top:16px;padding-top:12px}
+.foot{text-align:center;color:var(--dim);font-size:11px;margin-top:50px;padding-top:20px;border-top:1px solid var(--line)}
+.tl{position:relative;padding-left:26px}
+.tl:before{content:"";position:absolute;left:8px;top:4px;bottom:4px;width:2px;background:linear-gradient(var(--accent),var(--accent2))}
+.tli{position:relative;padding:8px 0 8px 8px}
+.tli:before{content:"";position:absolute;left:-22px;top:14px;width:10px;height:10px;border-radius:50%;background:var(--accent2);border:2px solid var(--bg)}
+.tli .id{font-family:ui-monospace,monospace;font-size:11px;color:var(--accent)}
+.tli .t{font-size:13px;color:var(--text);font-weight:600}
+.tli .d{font-size:12px;color:var(--dim)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="sig">GW-SIG/C820C41EF75F3212/Fnhiq23/2026/MIT</div>
+  <h1>GitWrapped · 支付意愿第一性原理报告</h1>
+  <p class="sub">深度拆解"用户为什么舍得支付下单"——卖身份，交功能。用实验验证假设，而非拍脑袋定价。</p>
+  <div class="pills">
+    <span class="pill">核心结论 <b>卖身份交功能</b></span>
+    <span class="pill">功能成本 <b>≈$0.21</b></span>
+    <span class="pill">售价 <b>$5</b></span>
+    <span class="pill">水印 <b>30/30</b></span>
+    <span class="pill">产物 <b>GW-055~058</b></span>
+  </div>
+</header>
+
+<section>
+  <h2><span class="n">01</span> 支付决策方程 <span class="tag">不可再分的第一性原理</span></h2>
+  <div class="eq">支付 ⟺ <span class="v">感知价值 V</span> &gt; <span class="p">价格 P + 摩擦 F</span></div>
+  <div class="grid g2">
+    <div class="card">
+      <b style="color:var(--accent2)">V 感知价值（可工程化塑造）</b>
+      <p style="font-size:12px;color:var(--dim);margin-top:8px">身份认同 · 社交货币 · 损失厌恶 · 承诺一致性 · 稀缺 · 即时满足 · 价值观投票</p>
+    </div>
+    <div class="card">
+      <b style="color:var(--danger)">P + F（只能降低）</b>
+      <p style="font-size:12px;color:var(--dim);margin-top:8px">P=$5（锚点$19）· F=信任+操作+后悔风险（→0）</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">02</span> 为什么功能账算不通 <span class="tag">用户买的根本不是功能</span></h2>
+  <div class="card">
+    <table>
+      <tr><th>"功能" | 实际成本</th><th>价值评估</th></tr>
+      <tr><td>去水印 | 一行 alpha 值</td><td>≈$0.01</td></tr>
+      <tr><td>2× 高清导出 | 一次 canvas scale</td><td>≈$0.10</td></tr>
+      <tr><td>2 个额外配色 | 两组 hex</td><td>≈$0.10</td></tr>
+      <tr><td colspan="2"><b style="color:var(--accent2)">功能合计 ≈$0.21 ≪ $5 → 用户买的是身份表达，不是功能</b></td></tr>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">03</span> 三重价值层级 <span class="tag">核心层才是支付意愿来源</span></h2>
+  <div class="grid g3">
+    <div class="card"><b style="color:var(--dim)">表层 · 干净的卡</b><p style="font-size:12px;color:var(--dim);margin-top:6px">功能满足：去水印/高清/主题</p></div>
+    <div class="card"><b style="color:var(--accent)">中层 · 能晒的卡</b><p style="font-size:12px;color:var(--dim);margin-top:6px">社交货币：别人看得清、点个赞</p></div>
+    <div class="card"><b style="color:var(--accent2)">核心 · 值得被认真对待</b><p style="font-size:13px;color:var(--text);margin-top:6px">身份认同 + 自我价值确认</p></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">04</span> 六大支付意愿杠杆 <span class="tag">按 ROI 排序</span></h2>
+  <div class="card">
+    <table>
+      <tr><th>杠杆</th><th>心理原理</th><th>产品触点</th><th>状态</th></tr>
+      <tr><td><b>1 损失厌恶</b></td><td>水印"污染"了卡</td><td>生成后加重水印+下载toast</td><td>已落地</td></tr>
+      <tr><td><b>2 身份认同</b></td><td>署名=我的作品</td><td>解锁后自定义署名</td><td>已落地</td></tr>
+      <tr><td><b>3 锚定效应</b></td><td>$19竞品 → $5便宜</td><td>付费区价值框架</td><td>待落地</td></tr>
+      <tr><td><b>4 价值观投票</b></td><td>支持开源独立</td><td>"keep it independent"文案</td><td>待落地</td></tr>
+      <tr><td><b>5 社交货币</b></td><td>干净卡更好晒</td><td>裂变引擎带ref</td><td>已落地</td></tr>
+      <tr><td><b>6 承诺一致性</b></td><td>免费体验再升级</td><td>免费版全功能只加水印</td><td>已落地</td></tr>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">05</span> 诚信制支付的心理暗合 <span class="tag">不是技术妥协，是刻意设计</span></h2>
+  <div class="card">
+    <table>
+      <tr><th>诚信制特征</th><th>心理效应</th></tr>
+      <tr><td>用户自己确认解锁</td><td>承诺一致性 → 身份转变"我是支持者"</td></tr>
+      <tr><td>无客服无验证码</td><td>信任用户 → 用户回报信任，摩擦→0</td></tr>
+      <tr><td>支持开源叙事</td><td>价值观投票 → 钱是选票</td></tr>
+      <tr><td>即时解锁</td><td>即时满足 → 后悔风险→0</td></tr>
+    </table>
+    <p class="note">把一次交易变成一次"价值观投票 + 身份确认"。</p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">06</span> 生态绑定放大支付意愿 <span class="tag">隐藏价值</span></h2>
+  <div class="grid g3">
+    <div class="card"><b style="color:var(--accent)">深度绑定</b><p style="font-size:12px;color:var(--dim);margin-top:6px">沉淀历史/徽章/署名 → 沉没成本让人不愿用带水印廉价版破坏身份体系</p></div>
+    <div class="card"><b style="color:var(--accent2)">广度绑定</b><p style="font-size:12px;color:var(--dim);margin-top:6px">邀请朋友/圈子分享 → 社交承诺"我都推荐了自己却用免费版？"</p></div>
+    <div class="card"><b style="color:var(--warn)">裂变</b><p style="font-size:12px;color:var(--dim);margin-top:6px">每次分享带ref → "这是我的作品"身份重申 → 自我说服</p></div>
+  </div>
+  <p class="lead" style="margin-top:12px">结论：绑定和裂变不只是增长手段，它们本身就是支付意愿的放大器。</p>
+</section>
+
+<section>
+  <h2><span class="n">07</span> 可证伪假设 <span class="tag">交给实验台验证，不预设结论</span></h2>
+  <div class="card">
+    <table>
+      <tr><th>假设</th><th>预期</th></tr>
+      <tr><td>H1 价值框架 &gt; 功能框架</td><td>价值框架转化更高</td></tr>
+      <tr><td>H2 $3/$5/$9 中 $5 最优</td><td>$5 是甜点</td></tr>
+      <tr><td>H3 先体验再升级 &gt; 直接付费</td><td>体验后转化更高</td></tr>
+      <tr><td>H4 署名显著提升意愿</td><td>署名组更愿付</td></tr>
+      <tr><td>H5 开源叙事提升意愿</td><td>开源组更愿付</td></tr>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">08</span> 产物时间线 <span class="tag">编号存档</span></h2>
+  <div class="card tl">
+    <div class="tli"><span class="id">GW-055</span> <span class="t">支付意愿实验台（DEV-55）</span><div class="d">价格锚点/价值框架/问卷/摩擦测量，零后端</div></div>
+    <div class="tli"><span class="id">GW-056</span> <span class="t">支付心理深挖（WTP-56）</span><div class="d">6+心理触发机制矩阵，价值感知工程</div></div>
+    <div class="tli"><span class="id">GW-057</span> <span class="t">价值框架文案（WTP-57）</span><div class="d">8套价值框架，每套四要素</div></div>
+    <div class="tli"><span class="id">GW-058</span> <span class="t">支付意愿总纲（WTP-058）</span><div class="d">卖身份交功能，支付方程，六大杠杆</div></div>
+  </div>
+</section>
+
+<div class="foot">
+  GitWrapped · MIT © 2026 Fnhiq23 · <span class="sig">GW-SIG/C820C41EF75F3212/Fnhiq23/2026/MIT</span><br/>
+  数据来自 archive/ 产物；所有数据仅浏览器本地计算，零后端、零上传。
+</div>
+</div>
+</body>
+</html>
