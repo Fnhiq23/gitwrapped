@@ -1,3 +1,9 @@
+GW-SIG/C820C41EF75F3212/Fnhiq23/2026/MIT
+Attribution seal. The copyright notice below is a binding condition of this
+license ( clause: "shall be included in all copies or substantial portions" ).
+Removing attribution markers from source files violates this license.
+Verify integrity with: python3.11 tools/watermark.py --verify
+
 MIT License
 
 Copyright (c) 2026 Fnhiq23
