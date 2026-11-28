@@ -516,6 +516,14 @@ async function generate(username) {
     resultEl.hidden = false;
     resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
     funnel('generate-ok');
+    // Fission: unlock badges + render invite/progress block (guarded, optional)
+    try {
+      if (window.GWLoop) {
+        window.GWLoop.recordStats(stats);
+        window.GWLoop.markCardGenerated();
+        window.GWLoop.renderShareBlock('loopShareBlock');
+      }
+    } catch (e) {}
   } catch (err) {
     if (err.message === 'USER_NOT_FOUND') setStatus('User @' + name + ' not found on GitHub.', 'error');
     else if (err.message === 'RATE_LIMIT') setStatus('GitHub API rate limit reached (unauthenticated). Try again in a while or from another network.', 'error');

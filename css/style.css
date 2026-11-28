@@ -447,6 +447,52 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
 
 .heart { color: #ff6b81; }
 
+/* Fission share block (js/loop.js) — invite code, progress, badges */
+.loop-share-block { margin-top: 14px; }
+.gw-loop-share, .gw-loop-dashboard {
+  margin-top: 12px; padding: 14px; border: 1px solid var(--line);
+  border-radius: 12px; background: rgba(124,92,255,0.06);
+}
+.gw-loop-title {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 8px;
+}
+.gw-loop-code {
+  font-family: ui-monospace, monospace; font-size: 12px; color: var(--accent-2);
+  border: 1px solid rgba(0,224,184,0.4); border-radius: 6px; padding: 2px 8px;
+}
+.gw-loop-url {
+  font-family: ui-monospace, monospace; font-size: 11px; color: var(--text-dim);
+  word-break: break-all; background: rgba(0,0,0,0.25); border-radius: 6px;
+  padding: 8px 10px; margin-bottom: 10px;
+}
+.gw-loop-bar { height: 7px; border-radius: 6px; background: rgba(255,255,255,0.1); overflow: hidden; }
+.gw-loop-bar i { display: block; height: 100%; border-radius: 6px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+.gw-loop-meta { font-size: 11px; color: var(--text-dim); margin: 8px 0; }
+.gw-loop-meta strong { color: var(--accent-2); }
+.gw-loop-actions { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+.gw-loop-actions button {
+  font-size: 11px; padding: 6px 12px; border-radius: 7px; cursor: pointer;
+  border: 1px solid var(--accent); background: rgba(124,92,255,0.15); color: var(--text);
+}
+.gw-loop-actions button:hover { background: rgba(124,92,255,0.3); }
+.gw-loop-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.gw-loop-badge {
+  font-size: 11px; padding: 3px 9px; border-radius: 20px;
+  border: 1px solid var(--line); color: var(--text-dim); opacity: 0.45;
+}
+.gw-loop-badge.is-earned { opacity: 1; color: var(--warn); border-color: var(--warn); }
+.gw-loop-input, .gw-loop-list, .gw-loop-note, .gw-loop-empty {
+  font-size: 11px; color: var(--text-dim);
+}
+.gw-loop-input {
+  width: 100%; background: rgba(0,0,0,0.25); border: 1px solid var(--line);
+  border-radius: 6px; padding: 8px; color: var(--text); font-family: ui-monospace, monospace;
+}
+.gw-loop-list { list-style: none; padding: 0; margin: 8px 0; }
+.gw-loop-list li { padding: 4px 0; border-bottom: 1px solid var(--line); }
+
 @media (max-width: 860px) {
   .result-body { grid-template-columns: 1fr; }
   .result-actions { max-width: 520px; width: 100%; margin: 0 auto; }
