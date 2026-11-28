@@ -89,7 +89,11 @@ AI 把"写"的成本压到 ≈0 → "理解"成为唯一稀缺资源
 ## 5. 四专员核心结论
 
 ### 5.1 产品定义（NEW-070 · 磐石III）
-工作代号 **WhyGraph**；定位为工程组织的"机构记忆层"而非又一个开发者小工具。核心采集源：PR 讨论 / Prompt / ADR / Slack / git 历史。数据归客户所有、支持私有部署，定位"中立跨工具验证层"以规避巨头原生入场。*（产品专员产物仍在收尾，命名与 MVP 细节以其最终文档为准。）*
+- **正式定名 WhyGraph**，tagline *"Code remembers what. WhyGraph remembers why."*；定位"机构记忆层 + 中立跨工具验证层"，不做"写"，只做"记住为什么"与"审意图"。
+- **第一性链**：AI 把"写"压到≈0（46% 代码由 AI 生成）→ "审意图"成新瓶颈（review 15→45 分钟）→"为什么"成最稀缺资产；决策从"人敲键盘那刻"转移到"Prompt/agent 推理那刻"且**默认不留存**，代码暴涨与依据消失的**剪刀差**就是问题空间。
+- **核心闭环**：捕获（PR 讨论/ADR/commit 为 MVP 首选，Prompt/Slack 后置）→ 结构化（Decision/Constraint/Code/Person 四类节点 + 证据锚点 + 边关系）→ PR 合并前验证"是否违背历史决策"。
+- **MVP 只求"一次被确认的真实违背"（aha）**，明确裁掉 Slack/Prompt/行业图谱/自动修复；全文 🟢事实/🟡推断/🔴假设 三级标注，未编造任何阈值。
+- **数据模型**：Decision 带 status 支持"决策演进"（SUPERSEDES 边），每条决策带 Source/Evidence 锚点可回溯证伪；跨团队匿名行业图谱标 🔴 早期不成立，不作前期价值主张。
 
 ### 5.2 经济架构（NEW-071 · 衡策III）
 - **买家≠使用者**：企业 VP/CTO 与团队 Lead 买单，全组开发者使用；预算来自真实存在的 DevEx / 工程效率 / 合规科目，而非个人情感消费。
@@ -156,7 +160,7 @@ $100M ARR × 10x = $10 亿美元
 
 | 编号 | 产物 | 路径 | 状态 |
 |---|---|---|---|
-| GW-070 | 新产品定义 | `archive/NEW-70-product.md` | 专员收尾中 |
+| GW-070 | 新产品定义（WhyGraph 定名） | `archive/NEW-70-product.md` | ACTIVE |
 | GW-071 | 十亿美元经济架构 | `archive/NEW-71-economics.md` | ACTIVE |
 | GW-072 | 冷启动增长 | `archive/NEW-72-growth.md` | ACTIVE |
 | GW-073 | 10 亿总纲 | `archive/NEW-073-billion.md` | ACTIVE |
