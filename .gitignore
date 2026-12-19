@@ -1,7 +1,19 @@
-__pycache__/
-*.pyc
+# credentials
 .env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+.secrets/
+credentials.json
+serviceAccount*.json
+
+# local / OS
 .DS_Store
 node_modules/
-
-.secrets/
+__pycache__/
+*.log
+.wrangler/
